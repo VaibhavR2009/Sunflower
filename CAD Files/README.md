@@ -628,11 +628,8 @@ Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotate
 
 | File / Folder | Description |
 | --- | --- |
-| `build_sunflower_revf.py` | Parametric CadQuery CAD generator (RevF v3) — builds all 3 assemblies and all 25 oriented print STEP files |
 | `Sunflower_RevF_LOW.step` | Complete 83-solid assembly at LOW pose (17.8°, VESA center = 388.1 mm) |
 | `Sunflower_RevF_HIGH.step` | Complete 83-solid assembly at HIGH pose (55.0°, VESA center = 572.9 mm) |
 | `Sunflower_RevF_Assembly_LOW_HIGH.step` | Side-by-side LOW + HIGH comparison assembly (166 solids) |
 | `Sunflower_RevF_Print_Parts/` | 25 individual pre-oriented `.step` parts + `PRINT_ORIENTATION_GUIDE.md` + `PRINT_ORIENTATIONS_VISUAL_SHEET.png` |
-| `Sunflower_RevF_Dimension_Calculations.docx` | Google-Docs-ready engineering documentation (matches this README section-for-section) |
-| `README.md` | Markdown version of the complete engineering documentation & dimension derivations |
-| `Sunflower_2Stage.step` | Original untouched input reference file (legacy revision — do NOT print from this file) |
+| `README.md` | Markdown of the complete engineering documentation & dimension derivations |
