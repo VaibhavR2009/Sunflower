@@ -1,5 +1,5 @@
 """
-Sunflower RevF v2 — Parametric CAD Generator (School-Lab / 0.6 mm PETG-CF Edition)
+Sunflower RevF v4 — Parametric CAD Generator (School-Lab / 0.6 mm PETG-CF Edition)
 ==================================================================================
 3D-Printable Motorized 2-Stage Coupled Scissor Lift + Motorized Lazy Susan Monitor Arm.
 
@@ -8,21 +8,27 @@ Engineered specifically for:
     (all parts <= 246 x 238 mm for safe prime-line clearance; 0.6 mm PETG-CF bore/gear tolerances).
   - 100% HEAT-FREE ASSEMBLY — ZERO heat-set inserts & ZERO tapping required!
     Every single joint uses standard drop-in captive metric hex nuts (M3/M4/M5/M6/M10) or through-bolts.
+  - 5-Position Adjustable-Height VESA 75/100 Mount: 7 pairs of side-entry captive M5 nut slots along a
+    narrow 60 mm neck spine allow mounting the VESA plate at -60, -40, -20, 0 (default), or +20 mm
+    in 20 mm steps — fitting low-VESA, standard 27", and tall 32" monitors with full VESA 75/100 access!
   - Complete Desk C-Clamp hardware: includes both C-Clamp Brackets (w/ captive M10 nut pocket),
     ergonomic 6-lobe Hand Thumb Knobs (press-fit over M10 hex bolt head), and non-marring Swivel Pressure Pads!
 
-Hardware:
-  - Lift Drive : NEMA 23 stepper (57x57x56 mm, Ø6.35x21 mm shaft), Ø19x25 jaw coupler,
-                 T8x2 self-locking leadscrew (L=166 mm) + flanged brass nut (4x M3 captive hex nuts),
-                 F8-16M axial thrust bearing + 608-2RS radial bearing + M8 collars,
+Hardware (Aligned 1:1 with Verified Purchased Parts):
+  - Lift Drive : STEPPERONLINE 23HS22-2804S NEMA 23 (57x57x56 mm, 1.24 N*m, Ø6.35x21 mm shaft),
+                 Ø20x25 mm flexible jaw coupler (6.35->8 mm),
+                 ReliaBot Tr8x2 single-start leadscrew (L=166 mm, 2 mm lead) + Ø22 flanged brass nut,
+                 F8-16M axial thrust bearing + 608-2RS radial bearing + Ø14x7 mm M8 locking shaft collar,
                  4x Ø8 mm hardened linear rods + 4x LM8LUU (45 mm) linear bearings.
   - Scissor    : True 2-stage coupled pantograph (L=180 mm, 12x30 mm arms),
                  4x Ø8x166 mm full-width steel cross-shafts + 8x Ø8x57 mm double-shear stub pins.
   - Lazy Susan : Dual 6810-2RS thin-section bearings (50x65x7 mm) with positive spacer shoulders,
-                 4x M4 full-length through-bolts prestressing the PETG-CF rotor shaft in compression,
-                 1.0 mm non-rubbing air gap, inverted NEMA 17 + m=2.0 involute spur gears (15T:55T, CD=70 mm).
-  - Ergonomics : VESA 75/100 center height = 388.1 mm (LOW) to 572.9 mm (HIGH) -> 184.8 mm travel.
-                 27" monitor (610x360x22 mm) clears Lazy Susan & neck flange across full 360 deg pan.
+                 4x M4x35 full-length through-bolts prestressing the PETG-CF rotor shaft in compression,
+                 1.0 mm non-rubbing air gap, inverted STEPPERONLINE 17HS15-1504S-X1 NEMA 17 (39 mm, 0.45 N*m,
+                 Ø5x24 mm D-shaft) + m=2.0 involute spur gears (15T:55T, CD=70 mm).
+  - Ergonomics : Default VESA 75/100 center height (Pos 4) = 388.1 mm (LOW) to 572.9 mm (HIGH) -> 184.8 mm travel.
+                 Adjustable VESA range across 5 positions: LOW 328.1..408.1 mm, HIGH 512.9..592.9 mm.
+                 27" monitor (610x360x22 mm) clears Lazy Susan & neck flange across pan range.
 
 Outputs:
   - Sunflower_RevF_Assembly_LOW_HIGH.step  (Both LOW and HIGH assemblies side-by-side)
@@ -86,11 +92,13 @@ Y_FLANGE_OUT = 109.0                       # Rail base mounting lug outer Y
 # Base X layout (fits within [-123, +123])
 NEMA23_FACE_X = -67.0                  # Motor front mounting face
 NEMA23_WALL_T = 8.0                    # Faceplate thickness -> X in [-67, -59]
-NEMA23_LEN = 56.0                      # Standard 1.26 N*m NEMA 23: X in [-123, -67] (open back allows 76mm!)
-COUPLER_XMIN, COUPLER_XMAX = -56.0, -31.0  # Ø19 x 25 mm jaw coupler
+NEMA23_LEN = 56.0                      # STEPPERONLINE 23HS22-2804S (1.24 N*m, flush inside base; open back fits 76mm!)
+COUPLER_XMIN, COUPLER_XMAX = -56.0, -31.0  # Ø20 x 25 mm aluminum jaw/plum coupler (6.35 -> 8 mm)
+COUPLER_OD = 20.0
 LEFT_ROD_XMIN, LEFT_ROD_XMAX = -42.0, -30.0
-CARRIAGE_LEN = 46.0                    # Houses 45 mm LM8LUU + recessed T8x2 brass nut w/ rear captive M3 nuts
-COLLAR_XMIN, COLLAR_XMAX = 96.0, 102.0 # M8 locking thrust collar (3.62 mm clear of carriage at LOW!)
+CARRIAGE_LEN = 46.0                    # Houses 45 mm LM8LUU + recessed Tr8x2 brass nut w/ rear captive M3 nuts
+COLLAR_XMIN, COLLAR_XMAX = 95.0, 102.0 # Standard Ø14 x 7 mm M8 locking thrust collar (2.62 mm clear of carriage at LOW!)
+COLLAR_OD = 14.0
 RIGHT_BLK_XMIN, RIGHT_BLK_XMAX = 102.0, 119.0
 END_CAP_XMIN, END_CAP_XMAX = 119.0, 123.0
 
@@ -123,10 +131,16 @@ Z_ROTOR = 55
 GEAR_CD = GEAR_M * (Z_PINION + Z_ROTOR) / 2.0  # 70.0 mm
 NEMA17_X = -GEAR_CD                    # -70.0 mm, Y = 0.0 mm
 NEMA17_W = 42.3
-NEMA17_L = 34.0
+NEMA17_L = 39.0                        # STEPPERONLINE 17HS15-1504S-X1 (39 mm body, 0.45 N*m, Ø5x24 mm D-shaft!)
+NEMA17_SHAFT_L = 24.0
 
-# VESA & Monitor Neck
-NECK_TO_VESA_H = 191.5                 # Z_VESA = Z_LS_TOP + 191.5 -> LOW = 388.05 mm, HIGH = 572.89 mm
+# VESA & Adjustable-Height Monitor Neck (5 discrete height positions in 20 mm steps!)
+NECK_COL_H_TOTAL = 244.0               # Total neck length from z_ls_top (fits 256 mm A1 bed w/ 12 mm margin!)
+VESA_SLOT_ZS = (111.5, 131.5, 151.5, 171.5, 191.5, 211.5, 231.5)  # 7 pairs of side-entry M5 captive nut slots
+VESA_MOUNT_X = 22.0                    # 44 x 40 mm M5 bolt quad (inside 60 mm spine -> 7.5 mm clear of VESA 75!)
+VESA_MOUNT_DZ = 20.0
+# 5 discrete VESA heights (Pos 1..5): 131.5, 151.5, 171.5, 191.5 (default), 211.5 mm above Lazy Susan top
+NECK_TO_VESA_H = 191.5                 # Default Pos 4 (0 mm): LOW = 388.05 mm, HIGH = 572.89 mm
 MONITOR_W = 610.0
 MONITOR_H = 360.0
 MONITOR_T = 22.0
@@ -1023,17 +1037,19 @@ def build_pan_pinion(z_deck_top, pan_deg=0.0):
 
 def build_monitor_neck(z_ls_top, pan_deg=0.0):
     """
-    18_Monitor_Neck_Column: Heavy-duty gusseted riser column (prints ON SIDE for continuous PETG-CF fibers!).
+    18_Monitor_Neck_Column: Heavy-duty gusseted riser column w/ 5-POSITION ADJUSTABLE VESA 75/100 MOUNT!
+      - Prints ON SIDE (244.0 mm long -> 12 mm margin on Bambu Lab A1) for continuous PETG-CF fibers!
       - Ø102 x 8 mm base flange w/ 6x M5x16 holes (1.5 mm top counterbores -> flush at rotor bottom!)
       - Underside 2.0 mm axial-keeper bolt tip relief pockets at R=17 mm (45/135/225/315 deg)
-      - 2x internal M6x245 mm steel tie-rod channels w/ FLUSH BOTTOM CAPTIVE M6 HEX NUT POCKETS (6.5 mm deep -> zero rotor clash!)
-      - 4x M5 VESA-plate through-holes (68 x 36 mm) + Ø16 mm open rear VESA 75 corner cutouts (BOTH VESA 75 & 100 work!)
+      - 2x internal M6x255 mm steel tie-rod channels w/ FLUSH BOTTOM CAPTIVE M6 HEX NUT POCKETS (6.5 mm deep -> zero rotor clash!)
+      - 60 mm wide front mounting spine (X = +/-30 mm) w/ 7 PAIRS of side-entry captive M5 nut slots (every 20 mm):
+        gives 5 discrete VESA heights (-60, -40, -20, 0, +20 mm) using 4x M5x20 bolts!
+        Because the spine is 60 mm wide (< 75 mm VESA 75!), BOTH VESA 75x75 and 100x100 have 100% open rear access
+        at EVERY single height setting!
       - External rear cable exit port (20 x 32 mm rounded slot) so monitor power/DP cables route cleanly outside!
     """
-    z_vesa = z_ls_top + NECK_TO_VESA_H
-
     flange = cq.Workplane("XY", origin=(0, 0, z_ls_top)).circle(102.0 / 2.0).extrude(8.0)
-    col_h = (z_vesa + 44.0) - (z_ls_top + 6.0)
+    col_h = NECK_COL_H_TOTAL - 6.0  # spans z_ls_top + 6.0 .. z_ls_top + 244.0
     col = (
         cq.Workplane("XY", origin=(0, 0, z_ls_top + 6.0))
         .moveTo(-24.0, -21.0)
@@ -1050,32 +1066,34 @@ def build_monitor_neck(z_ls_top, pan_deg=0.0):
         .close()
         .extrude(24.0)
     )
-    head = (
-        cq.Workplane("XY", origin=(0, 0, z_vesa - 44.0))
-        .moveTo(-46.0, 13.0)
-        .rect(92.0, 12.0, centered=False)
-        .extrude(88.0)
+    # 60 mm wide (X in [-30, +30]) front multi-height VESA mounting spine (Y in [11.5, 25.0], Z_rel in [96, 244])
+    spine = (
+        cq.Workplane("XY", origin=(0, 0, z_ls_top + 96.0))
+        .moveTo(-30.0, 11.5)
+        .rect(60.0, 13.5, centered=False)
+        .extrude(NECK_COL_H_TOTAL - 96.0)
     )
+    # Smooth 45-deg lower wing transitions from X=+/-24 out to +/-30 (Z_rel 90..96)
     wing_l = (
         cq.Workplane("XZ", origin=(0, 25.0, 0))
-        .polyline([(-31.0, z_vesa - 44.0), (-24.0, z_vesa - 44.0), (-24.0, z_vesa - 58.0)])
+        .polyline([(-30.0, z_ls_top + 96.0), (-24.0, z_ls_top + 96.0), (-24.0, z_ls_top + 90.0)])
         .close()
-        .extrude(12.0)
+        .extrude(13.5)
     )
     wing_r = (
         cq.Workplane("XZ", origin=(0, 25.0, 0))
-        .polyline([(31.0, z_vesa - 44.0), (24.0, z_vesa - 44.0), (24.0, z_vesa - 58.0)])
+        .polyline([(30.0, z_ls_top + 96.0), (24.0, z_ls_top + 96.0), (24.0, z_ls_top + 90.0)])
         .close()
-        .extrude(12.0)
+        .extrude(13.5)
     )
 
-    neck = flange.union(col).union(gusset).union(head).union(wing_l).union(wing_r)
+    neck = flange.union(col).union(gusset).union(spine).union(wing_l).union(wing_r)
 
     hollow = (
         cq.Workplane("XY", origin=(0, 0, z_ls_top - 1.0))
         .moveTo(-11.0, -9.0)
         .rect(22.0, 20.0, centered=False)
-        .extrude(col_h + 10.0)
+        .extrude(NECK_COL_H_TOTAL + 4.0)
     )
     # External rear cable-exit window above gusset (20 mm wide x 32 mm tall) for power/video slack loop
     rear_cable_port = (
@@ -1100,10 +1118,10 @@ def build_monitor_neck(z_ls_top, pan_deg=0.0):
         rel = cq.Workplane("XY", origin=(17.0 * math.cos(a), 17.0 * math.sin(a), z_ls_top - 0.5)).circle(9.0 / 2.0).extrude(2.5)
         neck = neck.cut(rel)
 
-    # 2x internal M6x245 mm steel tie-rod channels + FLUSH BOTTOM CAPTIVE M6 HEX NUT POCKETS (6.5 mm deep, flats along Y!)
+    # 2x internal M6x255 mm steel tie-rod channels + FLUSH BOTTOM CAPTIVE M6 HEX NUT POCKETS (6.5 mm deep, flats along Y!)
     for sx in (-1, 1):
         tx = sx * 17.5
-        tr = cq.Workplane("XY", origin=(tx, 2.0, z_ls_top - 1.0)).circle(M6_CLR / 2.0).extrude(col_h + 12.0)
+        tr = cq.Workplane("XY", origin=(tx, 2.0, z_ls_top - 1.0)).circle(M6_CLR / 2.0).extrude(NECK_COL_H_TOTAL + 4.0)
         m6_bot_pk = (
             cq.Workplane("XY", origin=(tx, 2.0, z_ls_top - 0.5))
             .polygon(6, hex_cd(M6_AF))
@@ -1112,34 +1130,43 @@ def build_monitor_neck(z_ls_top, pan_deg=0.0):
         )
         neck = neck.cut(tr).cut(m6_bot_pk)
 
-    # 4x M5 VESA-plate mounting through-holes on 68 x 36 mm pattern (clear of BOTH VESA 75 & VESA 100!)
-    for sx in (-1, 1):
-        for sz in (-1, 1):
+    # 7 PAIRS (14 total) of M5x20 blind clearance holes (Y=25.0..8.5 -> 3.2 mm clear of M6 tie-rods!)
+    # + side-entry captive M5 hex nut slots at Y=14.0..18.6 (6.4 mm solid front wall, 2.5 mm solid rear lip!)
+    # Flats parallel to X chute walls -> nuts slide straight in from X=+/-30 mm!
+    for z_rel in VESA_SLOT_ZS:
+        zr = z_ls_top + z_rel
+        for sx in (-1, 1):
+            bx = sx * VESA_MOUNT_X
             vh = (
                 cq.Workplane("XZ", origin=(0, 26.0, 0))
-                .center(sx * 34.0, z_vesa + sz * 18.0)
+                .center(bx, zr)
                 .circle(M5_CLR / 2.0)
-                .extrude(15.0)
+                .extrude(17.5)  # Y = 26.0 down to 8.5 mm (M5x20 tip at Y = 9.5 mm!)
             )
-            # Clean open rectangular corner notches (X outside +/-31, Z outside +/-30.5) -> zero thin slivers, full VESA 75 access!
-            nx0 = 31.0 if sx > 0 else -48.0
-            nz0 = (z_vesa + 30.5) if sz > 0 else (z_vesa - 46.0)
-            v75_cut = (
-                cq.Workplane("XZ", origin=(0, 26.0, 0))
-                .moveTo(nx0, nz0)
-                .rect(17.0, 15.5, centered=False)
-                .extrude(15.0)
+            hex_pk = (
+                cq.Workplane("XZ", origin=(0, 18.6, 0))
+                .center(bx, zr)
+                .polygon(6, hex_cd(M5_AF))
+                .extrude(M5_H)  # Y = 14.0..18.6 mm
             )
-            neck = neck.cut(vh).cut(v75_cut)
+            x_ch0 = bx if sx > 0 else -31.5
+            x_ch_len = (31.5 - bx) if sx > 0 else (bx - (-31.5))
+            chute = (
+                cq.Workplane("XZ", origin=(0, 18.6, 0))
+                .moveTo(x_ch0, zr - M5_AF / 2.0)
+                .rect(x_ch_len, M5_AF, centered=False)
+                .extrude(M5_H)
+            )
+            neck = neck.cut(vh).cut(hex_pk).cut(chute)
 
     if abs(pan_deg) > 1e-6:
         neck = neck.rotate((0, 0, 0), (0, 0, 1), pan_deg)
     return neck
 
 
-def build_vesa_plate(z_ls_top, pan_deg=0.0):
-    """19_VESA_75_100_Plate: 130 x 130 x 10 mm VESA 75/100 plate with flush counterbored M5 through-holes (68 x 36 mm)."""
-    z_vesa = z_ls_top + NECK_TO_VESA_H
+def build_vesa_plate(z_ls_top, pan_deg=0.0, vesa_h_rel=NECK_TO_VESA_H):
+    """19_VESA_75_100_Plate: 130 x 130 x 10 mm VESA 75/100 plate w/ 44 x 40 mm counterbored M5x20 holes (fits all 5 neck heights!)."""
+    z_vesa = z_ls_top + vesa_h_rel
     plate = (
         cq.Workplane("XZ", origin=(0, 35.0, 0))
         .center(0.0, z_vesa)
@@ -1165,15 +1192,15 @@ def build_vesa_plate(z_ls_top, pan_deg=0.0):
         for sz in (-1, 1):
             th = (
                 cq.Workplane("XZ", origin=(0, 36.0, 0))
-                .center(sx * 34.0, z_vesa + sz * 18.0)
+                .center(sx * VESA_MOUNT_X, z_vesa + sz * VESA_MOUNT_DZ)
                 .circle(M5_CLR / 2.0)
                 .extrude(12.0)
             )
             cb = (
                 cq.Workplane("XZ", origin=(0, 35.5, 0))
-                .center(sx * 34.0, z_vesa + sz * 18.0)
+                .center(sx * VESA_MOUNT_X, z_vesa + sz * VESA_MOUNT_DZ)
                 .circle(10.0 / 2.0)
-                .extrude(5.7)
+                .extrude(6.0)  # Counterbore depth 5.5 mm (Y = 29.5..35.0) -> M5 head (5.0 mm) flush recessed!
             )
             plate = plate.cut(th).cut(cb)
 
@@ -1284,7 +1311,7 @@ def build_cots_nema23():
 
 
 def build_cots_coupler():
-    c = cq.Workplane("YZ", origin=(COUPLER_XMIN, 0, 0)).center(0, Z_BOT_PIVOT).circle(19.0 / 2.0).extrude(COUPLER_XMAX - COUPLER_XMIN)
+    c = cq.Workplane("YZ", origin=(COUPLER_XMIN, 0, 0)).center(0, Z_BOT_PIVOT).circle(COUPLER_OD / 2.0).extrude(COUPLER_XMAX - COUPLER_XMIN)
     b1 = cq.Workplane("YZ", origin=(COUPLER_XMIN - 0.5, 0, 0)).center(0, Z_BOT_PIVOT).circle(6.4 / 2.0).extrude(11.0)
     b2 = cq.Workplane("YZ", origin=(COUPLER_XMIN + 12.0, 0, 0)).center(0, Z_BOT_PIVOT).circle(8.05 / 2.0).extrude(14.0)
     return c.cut(b1).cut(b2)
@@ -1296,10 +1323,12 @@ def build_cots_leadscrew():
 
 
 def build_cots_t8_brass_nut(x_pos):
+    """Exact ReliaBot Tr8x2 flanged brass nut: 1.5 mm front boss + 3.5 mm Ø22 flange + 10.0 mm Ø10.2 rear barrel."""
     x0 = x_pos - CARRIAGE_LEN / 2.0
-    flange = cq.Workplane("YZ", origin=(x0, 0, 0)).center(0, Z_BOT_PIVOT).circle(22.0 / 2.0).circle(8.1 / 2.0).extrude(3.5)
-    barrel = cq.Workplane("YZ", origin=(x0 + 3.5, 0, 0)).center(0, Z_BOT_PIVOT).circle(10.2 / 2.0).circle(8.1 / 2.0).extrude(11.5)
-    return flange.union(barrel)
+    front_boss = cq.Workplane("YZ", origin=(x0 - 1.0, 0, 0)).center(0, Z_BOT_PIVOT).circle(10.2 / 2.0).circle(8.1 / 2.0).extrude(1.5)
+    flange = cq.Workplane("YZ", origin=(x0 + 0.5, 0, 0)).center(0, Z_BOT_PIVOT).circle(22.0 / 2.0).circle(8.1 / 2.0).extrude(3.5)
+    barrel = cq.Workplane("YZ", origin=(x0 + 4.0, 0, 0)).center(0, Z_BOT_PIVOT).circle(10.2 / 2.0).circle(8.1 / 2.0).extrude(10.0)
+    return front_boss.union(flange).union(barrel)
 
 
 def build_cots_bearing_x(x0, length, od, id_):
@@ -1326,7 +1355,7 @@ def build_cots_nema17_inverted(z_deck_bot):
     z_face = z_deck_bot + 4.0
     body = cq.Workplane("XY", origin=(NEMA17_X, 0, z_face - NEMA17_L)).rect(NEMA17_W, NEMA17_W).extrude(NEMA17_L)
     boss = cq.Workplane("XY", origin=(NEMA17_X, 0, z_face)).circle(22.0 / 2.0).extrude(2.0)
-    shaft = cq.Workplane("XY", origin=(NEMA17_X, 0, z_face)).circle(5.0 / 2.0).extrude(23.0)
+    shaft = cq.Workplane("XY", origin=(NEMA17_X, 0, z_face)).circle(5.0 / 2.0).extrude(NEMA17_SHAFT_L)
     return body.union(boss).union(shaft)
 
 
@@ -1420,7 +1449,7 @@ def build_sunflower_assembly(theta_deg, pan_deg=0.0, include_monitor=True,
     add("COTS_Jaw_Coupler_6.35_8", build_cots_coupler(), C_STEEL, False)
     add("COTS_T8x2_Leadscrew", build_cots_leadscrew(), C_STEEL, False)
     add("COTS_T8x2_Brass_Nut", build_cots_t8_brass_nut(x_slide), C_BRASS, False)
-    add("COTS_M8_Thrust_Collar", build_cots_bearing_x(COLLAR_XMIN, COLLAR_XMAX - COLLAR_XMIN, 15.8, 8.05), C_STEEL, False)
+    add("COTS_M8_Thrust_Collar", build_cots_bearing_x(COLLAR_XMIN, COLLAR_XMAX - COLLAR_XMIN, COLLAR_OD, 8.05), C_STEEL, False)
     add("COTS_F8_16M_Thrust_Bearing", build_cots_bearing_x(102.0, 5.0, 16.0, 8.05), C_STEEL, False)
     add("COTS_608_2RS_Bearing", build_cots_bearing_x(112.0, 7.0, 22.0, 8.05), C_STEEL, False)
     for tag, sy in (("L", -1), ("R", +1)):
@@ -1613,12 +1642,12 @@ def export_print_ready_parts(out_dir):
          "Arachne ON, 0.18-0.20 mm layer height, 40 mm/s outer wall, 100% infill"),
         ("18_Monitor_Neck_Column", 1, build_monitor_neck(z_ls_top), ("Y", 90),
          "PRINT_ON_SIDE", "TREE_SUPPORTS",
-         "Laid ON ITS SIDE for continuous XY fibers from base flange to VESA head!",
-         "4 walls, 40% gyroid; Tree Supports (buildplate only); install 2x M6x245 tie-rods!"),
+         "Laid ON ITS SIDE for continuous XY fibers from base flange to 5-height VESA spine!",
+         "4 walls, 40% gyroid; Tree Supports (buildplate only); install 2x M6x255 tie-rods!"),
         ("19_VESA_75_100_Plate", 1, build_vesa_plate(z_ls_top), ("X", 90),
          "PRINT_FLAT_CBORES_UP", "NO_SUPPORTS",
-         "Flat 130x130 mm back face on bed; 4x M5 counterbores face UP (+Z)",
-         "4 walls, 45% gyroid; supports BOTH VESA 75x75 and 100x100"),
+         "Flat 130x130 mm back face on bed; 4x M5x20 counterbores face UP (+Z)",
+         "4 walls, 45% gyroid; fits BOTH VESA 75/100 at all 5 neck height positions (-60..+20 mm)!"),
         ("20_Desk_C_Clamp_Bracket", 2, build_desk_c_clamp(0.0), ("Y", 90),
          "PRINT_FLAT_ON_SIDE", "NO_SUPPORTS",
          "Flat 96x56 mm C-profile side on bed (34 mm tall); continuous XY C-frame fibers!",
@@ -1636,7 +1665,7 @@ def export_print_ready_parts(out_dir):
     print("\n=== BAMBU LAB A1 PRINT BED CHECK & ORIENTED EXPORT (Z=0 IS BUILD PLATE, +Z IS PRINT UP) ===")
     all_fit = True
     md_lines = [
-        "# Sunflower RevF v2 — 3D Print Orientation Guide (Bambu Lab A1, 0.6 mm PETG-CF)",
+        "# Sunflower RevF v4 — 3D Print Orientation Guide (Bambu Lab A1, 0.6 mm PETG-CF)",
         "",
         "**Every `.step` file in this folder is ALREADY physically pre-rotated so that `Z = 0` is the Bambu Lab A1 build plate and `+Z` is the print build direction.**",
         "Just drag and drop each file into Bambu Studio — **do NOT rotate them**!",
@@ -1682,11 +1711,11 @@ def export_print_ready_parts(out_dir):
 if __name__ == "__main__":
     ws = r"c:\Users\vaibh\OneDrive\Desktop\Sunflower"
 
-    print("Building Sunflower RevF v2 (Heat-Free / 0.6mm PETG-CF) LOW assembly (VESA Z=388.1 mm)...")
+    print("Building Sunflower RevF v4 (Heat-Free / 0.6mm PETG-CF / 5-Pos VESA) LOW assembly (VESA Z=388.1 mm default)...")
     parts_low = build_sunflower_assembly(THETA_LOW_DEG, pan_deg=0.0, include_monitor=True, include_clamps=True)
     export_assembly_step(parts_low, os.path.join(ws, "Sunflower_RevF_LOW.step"), "Sunflower_RevF_LOW")
 
-    print("Building Sunflower RevF v2 HIGH assembly (VESA Z=572.9 mm)...")
+    print("Building Sunflower RevF v4 HIGH assembly (VESA Z=572.9 mm default)...")
     parts_high = build_sunflower_assembly(THETA_HIGH_DEG, pan_deg=0.0, include_monitor=True, include_clamps=True)
     export_assembly_step(parts_high, os.path.join(ws, "Sunflower_RevF_HIGH.step"), "Sunflower_RevF_HIGH")
 
@@ -1697,4 +1726,4 @@ if __name__ == "__main__":
 
     print("Exporting all 25 individual print-ready STEP parts...")
     export_print_ready_parts(os.path.join(ws, "Sunflower_RevF_Print_Parts"))
-    print("\nDONE! All RevF v2 STEP files generated successfully.")
+    print("\nDONE! All RevF v4 STEP files generated successfully.")

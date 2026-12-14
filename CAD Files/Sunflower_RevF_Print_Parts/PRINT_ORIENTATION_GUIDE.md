@@ -1,4 +1,4 @@
-# Sunflower RevF v2 — 3D Print Orientation Guide (Bambu Lab A1, 0.6 mm PETG-CF)
+# Sunflower RevF v4 — 3D Print Orientation Guide (Bambu Lab A1, 0.6 mm PETG-CF)
 
 **Every `.step` file in this folder is ALREADY physically pre-rotated so that `Z = 0` is the Bambu Lab A1 build plate and `+Z` is the print build direction.**
 Just drag and drop each file into Bambu Studio — **do NOT rotate them**!
@@ -29,8 +29,8 @@ Just drag and drop each file into Bambu Studio — **do NOT rotate them**!
 | 18 | `15_LS_Geared_Rotor_55T_x1__PRINT_UPSIDE_DOWN_DISC_ON_BED_NO_SUPPORTS.step` | **1×** | `113.7 × 113.7 × 29.9` | **NO SUPPORTS** | Flat Ø104 mm top disc on bed; 55T gear teeth, shaft & M5 nut pockets grow UP (+Z) | Arachne ON, 0.18-0.20 mm layer height, 40-60 mm/s outer wall, 4 walls, 40% gyroid |
 | 19 | `16_LS_Axial_Keeper_Plate_x1__PRINT_FLAT_RING_NO_SUPPORTS.step` | **1×** | `56.5 × 56.5 × 4.0` | **NO SUPPORTS** | Flat Ø56.5 mm ring on bed (4 mm tall) | 4 walls, 100% solid; install 4x M4x35 + M4 washers for zero-wobble bearing preload |
 | 20 | `17_Pan_Pinion_15T_x1__PRINT_UPSIDE_DOWN_GEAR_ON_BED_NO_SUPPORTS.step` | **1×** | `33.5 × 33.7 × 16.0` | **NO SUPPORTS** | Wide Ø34 mm 15T gear face flat on bed; narrower Ø21 mm hub & M3 nut slot grow UP (+Z) | Arachne ON, 0.18-0.20 mm layer height, 40 mm/s outer wall, 100% infill |
-| 21 | `18_Monitor_Neck_Column_x1__PRINT_ON_SIDE_TREE_SUPPORTS.step` | **1×** | `235.5 × 102.0 × 102.0` | **TREE SUPPORTS** | Laid ON ITS SIDE for continuous XY fibers from base flange to VESA head! | 4 walls, 40% gyroid; Tree Supports (buildplate only); install 2x M6x245 tie-rods! |
-| 22 | `19_VESA_75_100_Plate_x1__PRINT_FLAT_CBORES_UP_NO_SUPPORTS.step` | **1×** | `130.0 × 130.0 × 10.0` | **NO SUPPORTS** | Flat 130x130 mm back face on bed; 4x M5 counterbores face UP (+Z) | 4 walls, 45% gyroid; supports BOTH VESA 75x75 and 100x100 |
+| 21 | `18_Monitor_Neck_Column_x1__PRINT_ON_SIDE_TREE_SUPPORTS.step` | **1×** | `244.0 × 102.0 × 102.0` | **TREE SUPPORTS** | Laid ON ITS SIDE for continuous XY fibers from base flange to 5-height VESA spine! | 4 walls, 40% gyroid; Tree Supports (buildplate only); install 2x M6x255 tie-rods! |
+| 22 | `19_VESA_75_100_Plate_x1__PRINT_FLAT_CBORES_UP_NO_SUPPORTS.step` | **1×** | `130.0 × 130.0 × 10.0` | **NO SUPPORTS** | Flat 130x130 mm back face on bed; 4x M5x20 counterbores face UP (+Z) | 4 walls, 45% gyroid; fits BOTH VESA 75/100 at all 5 neck height positions (-60..+20 mm)! |
 | 23 | `20_Desk_C_Clamp_Bracket_x2__PRINT_FLAT_ON_SIDE_NO_SUPPORTS.step` | **2×** | `96.0 × 56.0 × 34.0` | **NO SUPPORTS** | Flat 96x56 mm C-profile side on bed (34 mm tall); continuous XY C-frame fibers! | 5 walls, 45% gyroid; R6 inner fillet resists cracks; fits 10-48 mm desks w/ pad |
 | 24 | `21_Clamp_Thumb_Knob_M10_x2__PRINT_UPSIDE_DOWN_HEX_SOCKET_UP_NO_SUPPORTS.step` | **2×** | `44.4 × 46.0 × 15.0` | **NO SUPPORTS** | Flat top face of knob on bed; M10 hex bolt-head socket faces UP (+Z) | 4 walls, 35% gyroid; press M10x70 hex bolt head straight into socket |
 | 25 | `22_Clamp_Pressure_Pad_M10_x2__PRINT_UPSIDE_DOWN_POCKET_UP_NO_SUPPORTS.step` | **2×** | `32.0 × 32.0 × 10.0` | **NO SUPPORTS** | Flat desk-contact face on bed; Ø11 mm swivel bolt-tip pocket faces UP (+Z) | 4 walls, 40% gyroid; rests loosely on top of M10 bolt tip |

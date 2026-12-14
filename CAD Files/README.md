@@ -1,6 +1,6 @@
-# Sunflower RevF v3 — Engineering Documentation & Complete Dimension Derivations
+# Sunflower RevF v4 — Engineering Documentation & Complete Dimension Derivations
 
-This is a comprehensive breakdown of all the dimensions, geometry, and physics used in Sunflower RevF v3's design. Being based on first principles, it enables those with no previous knowledge of statics, mechanical engineering, or 3D printing to understand the origin of all the data.
+This is a comprehensive breakdown of all the dimensions, geometry, and physics used in Sunflower RevF v4's design. Being based on first principles, it enables those with no previous knowledge of statics, mechanical engineering, or 3D printing to understand the origin of all the data.
 
 Machine: Bambu Lab A1 (256 × 256 × 256 mm), 0.6 mm hardened steel nozzle, Bambu PETG-CF (XY tensile yield strength = 35 MPa), fully heat-free 100% assembly with standard DIN 934 metric hex nuts.
 
@@ -39,13 +39,13 @@ Every mechanical design is based upon certain fixed physical requirements. These
 | School Lab Fasteners | Standard DIN 934 hex nuts (M3–M10) | No heat-set insertion press (255–265°C). Drop-in captive nuts or through-bolts are used at every joint. |
 | Ergonomic VESA Requirement | Minimum 360–400 mm above desk | Places a 27" monitor's center at a good seated viewing height and enables good upward viewing range. |
 | Reference 27" Monitor | 610 W × 360 H × 22 T mm, 5.0 kg | Half monitor height = 180.0 mm below VESA center. Monitor's bottom bezel must also clear the Lazy Susan when panning. |
-| NEMA 23 Lift Motor | 57.2 × 57.2 × 56 mm, shaft Ø6.35 × 21 mm | 47.14 mm M5 bolt square, pilot boss Ø38.1 × 1.6 mm. Minimum static holding torque = 1.26 N·m (~1.0 N·m dynamic). |
-| T8×2 Leadscrew and Brass Nut | Ø8 mm diameter, lead l = 2.0 mm, mean diameter d_m = 7.0 mm | Single-start self-locking. Brass nut has a 22 mm diameter × 3.5 mm flange and 4× M3 bolts on 16 mm BCD. |
-| Jaw Shaft Coupler | Ø19 × 25 mm (6.35 mm to 8.0 mm) | Links NEMA 23 motor and T8×2 leadscrew shafts. |
+| NEMA 23 Lift Motor | 57.2 × 57.2 × 56 mm, shaft Ø6.35 × 21 mm | 47.14 mm M5 bolt square, pilot boss Ø38.1 × 1.6 mm. STEPPERONLINE 23HS22-2804S: 1.24 N·m holding (~0.95–1.0 N·m dynamic). |
+| T8×2 Leadscrew and Brass Nut | Ø8 mm diameter, lead l = 2.0 mm, mean diameter d_m = 7.0 mm | Single-start self-locking (ReliaBot Tr8×2). Brass nut has a 22 mm diameter × 3.5 mm flange, 1.5 mm front boss, and 4× M3 bolts on 16 mm BCD. |
+| Jaw Shaft Coupler | Ø20 × 25 mm (6.35 mm to 8.0 mm) | Links NEMA 23 motor and T8×2 leadscrew shafts. |
 | LM8LUU Linear Bearings (4×) | Ø8 mm ID × Ø15 mm OD × 45 mm length | Long 45 mm bearing sleeves avoid binding. Static load rating C0 = 780 N per bearing. |
 | Leadscrew Support Bearings | F8-16M (8×16×5) and 608-2RS (8×22×7) | F8-16M takes 100% of axial thrust (C0 = 3800 N). 608-2RS ensures radial alignment. |
 | Lazy Susan Bearings (2×) | 6810-2RS (Ø50 mm ID × Ø65 mm OD × 7 mm) | Spaced 13 mm apart to counteract forward monitor tilt. C0 = 6600 N per bearing. |
-| NEMA 17 Pan Motor | 42.3 × 42.3 × 34 mm, shaft Ø5 × 23 mm D-shaft | 31.0 mm M3 bolt square, pilot boss Ø22 × 2 mm. Minimum slow dynamic torque = 0.25 N·m. |
+| NEMA 17 Pan Motor | 42.3 × 42.3 × 39 mm, shaft Ø5 × 24 mm D-shaft (15 mm flat) | 31.0 mm M3 bolt square, pilot boss Ø22 × 2 mm. STEPPERONLINE 17HS15-1504S-X1: 0.45 N·m holding (~0.35 N·m dynamic). |
 | Hardened Steel Shafts | Ø8.0 mm ground steel rod | Linear rails, 4× full-width cross-shafts (166 mm), and 8× double-shear stub pins (57 mm). |
 
 ---
@@ -156,11 +156,11 @@ The base plate is 246.0 mm wide along X (`X = -123.0 mm` to `+123.0 mm`) and so 
 | --- | --- | --- | --- |
 | NEMA 23 Motor Body | [-123.0, -67.0] | 56.0 | Starts at left edge X = -123.0. Open rear allows for use of longer 76 mm motors. |
 | NEMA 23 Faceplate | [-67.0, -59.0] | 8.0 | Motor shaft is 21.0 mm long, so 13.0 mm (to X = -46.0) extends beyond the faceplate. |
-| Ø19 Jaw Coupler | [-56.0, -31.0] | 25.0 | 3.0 mm air gap beyond faceplate. Engages with 10 mm of motor shaft and 12 mm of T8. |
-| Left Linear Rod Support | [-42.0, -30.0] | 12.0 | Straddles the coupler using a 32 mm wide middle cutout (providing 6.5 mm clearance on either side for the Ø19 coupler). |
+| Ø20 Jaw Coupler | [-56.0, -31.0] | 25.0 | 3.0 mm air gap beyond faceplate. Engages with 10 mm of motor shaft and 12 mm of T8. |
+| Left Linear Rod Support | [-42.0, -30.0] | 12.0 | Straddles the coupler using a 30 mm wide middle cutout (providing 5.0 mm clearance on either side for the Ø20 coupler). |
 | Drive Carriage (HIGH) | [-21.76, 24.24] | 46.0 | Center +1.24 ± 23.0 (to fit 45 mm LM8LUU). 8.24 mm clearance from Left Support. |
-| Drive Carriage (LOW) | [46.38, 92.38] | 46.0 | Center +69.38 ± 23.0. 3.62 mm clearance from M8 thrust collar at +96.0. |
-| M8 Thrust Collar | [+96.0, +102.0] | 6.0 | Sits on T8 screw and directly presses against F8-16M thrust bearing. |
+| Drive Carriage (LOW) | [46.38, 92.38] | 46.0 | Center +69.38 ± 23.0. 2.62 mm clearance from M8 thrust collar at +95.0. |
+| M8 Thrust Collar | [+95.0, +102.0] | 7.0 | Standard Ø14 × 7 mm stainless collar on T8 screw; presses directly against F8-16M thrust bearing. |
 | Right Thrust Block | [+102.0, +119.0] | 17.0 | 5.0 mm F8-16M pocket [102..107] + 5.0 mm solid wall [107..112] + 7.0 mm 608 [112..119]. |
 | Right Bearing End Cap | [+119.0, +123.0] | 4.0 | Secures 608-2RS outer race with 4× M4×25 through-bolts. Ends at X = +123.0. |
 
@@ -225,18 +225,18 @@ All moving shafts, carriages, and motors were swept through 100 intermediate pos
 | --- | --- | --- |
 | Base carriage & left rod support (X) | 8.24 | Pass |
 | Base carriage & jaw coupler (X) | 9.24 | Pass |
-| Base carriage & M8 thrust collar (X) | 3.62 | Pass |
+| Base carriage & M8 thrust collar (X) | 2.62 | Pass |
 | Top carriage & top-left rod block (X) | 15.24 | Pass |
 | Top carriage & top-right rod block (X) | 9.62 | Pass |
 | NEMA 17 body & top-left rod block (X) | 2.85 | Pass |
 | NEMA 17 body & fixed pivot shaft (X) | 6.85 | Pass |
-| NEMA 17 bottom & NEMA 23 top (Z) | 68.45 | Pass |
+| NEMA 17 bottom (39 mm body) & NEMA 23 top (Z) | 63.45 | Pass |
 | Stage 1 center shaft & base carriage top (Z) | 6.51 | Pass |
 | Stage 2 center shaft & top carriage bottom (Z) | 10.51 | Pass |
-| Mid-fixed shaft & NEMA 17 bottom (Z) | 38.03 | Pass |
+| Mid-fixed shaft & NEMA 17 bottom (Z) | 33.03 | Pass |
 | Mid-slide shaft & base carriage top (Z) | 34.03 | Pass |
 | Mid-slide shaft & top carriage bottom (Z) | 38.03 | Pass |
-| Stage 2 center shaft & NEMA 17 bottom (Z) | 52.81 | Pass |
+| Stage 2 center shaft & NEMA 17 bottom (Z) | 47.81 | Pass |
 
 ---
 
@@ -485,8 +485,17 @@ Section modulus:               S_neck = I_neck ÷ (46 ÷ 2) = 16290 mm³
 Peak bending stress (9.69 N·m): σ_neck = 9686 ÷ 16290 = 0.59 MPa   (printed ON SIDE → SF = 58.9×)
 ```
 
-- **Internal Steel Tie-Rods:** Column height from Lazy Susan top (`z_ls_top`) to column top (`z_vesa + 44.0 mm`) is `191.5 + 44.0 = 235.5 mm`. There are two 6.6 mm diameter channels at `X = ±17.5, Y = +2.0 mm`. These have 6.5 mm deep bottom captive M6 hex pockets (so that the 5.0 mm M6 nut sits 1.5 mm clear of the rotor) and open flat top seating for an M6 washer and nut. Standard M6 threaded rod is cut to 245 mm for 100% nut engagement at both ends and to provide impact resistance.
-- **VESA 75 × 75 and 100 × 100 Compatibility:** The 130 × 130 × 10 mm VESA plate is fastened to the neck head using 4× M5×25 counterbored through-bolts in a 68 × 36 mm pattern (`±34, ±18`). Outside of `X = ±31` and `Z = ±30.5`, all four corners of the neck head are fully notched out to allow unimpeded access for both VESA 75 (`±37.5`) and VESA 100 (`±50.0`) M4 screws and screwdrivers.
+- **Internal Steel Tie-Rods:** Column height from Lazy Susan top (`z_ls_top`) to column top is 244.0 mm (leaving 12 mm bed margin on the 256 mm Bambu Lab A1 when printed on its side). There are two 6.6 mm diameter channels at `X = ±17.5, Y = +2.0 mm`. These have 6.5 mm deep bottom captive M6 hex pockets (so that the 5.0 mm M6 nut sits 1.5 mm clear of the rotor) and open flat top seating for an M6 washer and nut. Standard 300 mm M6 threaded rods are cut to 255 mm for 100% nut engagement at both ends and to provide impact resistance.
+- **5-Position Adjustable VESA 75 × 75 and 100 × 100 Mount:** Different monitors place their VESA holes closer to the bottom bezel (making the screen sit too high) or higher up on the back (risking contact with the Lazy Susan). To handle both without reprinting parts, the neck front features a 60 mm wide (`X = ±30 mm`) mounting spine with 7 pairs of side-entry captive M5 hex nut slots spaced every 20 mm (`Z_rel = 111.5` to `231.5 mm`). The 130 × 130 × 10 mm VESA plate bolts to any pair of slots spaced 40 mm apart using 4× M5×20 counterbored bolts in a 44 × 40 mm (`±22, ±20`) pattern. Because the 60 mm spine is narrower than VESA 75 (`±37.5 mm`) by 7.5 mm on each side, both VESA 75 and VESA 100 (`±50.0 mm`) M4 screws have completely open rear access at all 5 height settings:
+
+| VESA Height Setting | Neck Slot Pair (Z_rel) | VESA Above Lazy Susan | LOW Desk-to-VESA | HIGH Desk-to-VESA | Best Monitor Type (Max VESA-to-Bottom w/ 3.5 mm Clearance) |
+| --- | --- | --- | --- | --- | --- |
+| Pos 1 (-60 mm) | 111.5 & 151.5 mm | 131.5 mm | 328.1 mm | 512.9 mm | Short / low-VESA monitors (≤ 120 mm below VESA) |
+| Pos 2 (-40 mm) | 131.5 & 171.5 mm | 151.5 mm | 348.1 mm | 532.9 mm | Low-VESA 24–27" monitors (≤ 140 mm below VESA) |
+| Pos 3 (-20 mm) | 151.5 & 191.5 mm | 171.5 mm | 368.1 mm | 552.9 mm | Compact 24" / low-VESA 27" (≤ 160 mm below VESA) |
+| Pos 4 (0 mm, Default) | 171.5 & 211.5 mm | 191.5 mm | 388.1 mm | 572.9 mm | Standard center-VESA 27" monitors (≤ 180 mm below VESA) |
+| Pos 5 (+20 mm) | 191.5 & 231.5 mm | 211.5 mm | 408.1 mm | 592.9 mm | Tall 32" / high-VESA monitors (≤ 200 mm below VESA) |
+
 - **Cable Routing:** A rounded 20 × 32 mm rear neck outlet enables neat external routing of full-size AC, HDMI, and DP cables. Slack is incorporated in the cables for ease of routing. Software pan limits should be set to ±90–120° to ensure cables do not twist.
 
 ### 9.2 Free-Standing Base Tipping Stability (Center of Gravity)
@@ -581,16 +590,15 @@ Each bolt length was 3D-verified as a solid DIN 912 socket head cap screw (or DI
 | M4 × 25 mm SHCS + M4 hex nuts | 4 | Right Bearing End Cap → Right Thrust Block (clears carriage & collar) |
 | M4 × 35 mm SHCS + M4 nuts + 1 mm washers | 4 | Lazy Susan Axial Keeper → Rotor shaft (clamps bearings via 0.6 mm draw gap!) |
 | M4 × 12 mm SHCS (or monitor screws) | 4 | Monitor to VESA 75×75 or 100×100 plate (both patterns have open rear access) |
-| M5 × 12–14 mm SHCS (+ washers) | 4 | NEMA 23 stepper motor to 8 mm Motor Mount faceplate (match motor hole depth) |
+| M5 × 12 mm SHCS (+ washers) | 4 | NEMA 23 stepper motor to 8 mm Motor Mount faceplate (match motor hole depth) |
 | M5 × 16 mm SHCS + M5 hex nuts | 14 | 8× Base Side Rails to Base Plate + 6× Monitor Neck to Geared Rotor (flush at rotor bottom!) |
-| M5 × 20 mm SHCS + M5 hex nuts | 12 | 4× Motor Mount, 2× Left Rod Support, 2× Right Thrust Block, 4× Inner Pivot Blocks |
-| M5 × 25 mm SHCS + M5 hex nuts | 4 | VESA 75/100 Plate to Monitor Neck head (68 × 36 mm pattern, open rear nuts) |
+| M5 × 20 mm SHCS + M5 hex nuts | 16 | 4× Motor Mount, 2× Left Rod Support, 2× Right Thrust Block, 4× Inner Pivot Blocks, 4× Adjustable VESA Plate (44 × 40 mm captive slots) |
 | M6 × 25 mm SHCS + M6 hex nuts | 4 | Rear Desk C-Clamp Brackets to Base Plate (heads sit 0.5 mm recessed above desk) |
-| M6 × 245 mm threaded rods + 4× M6 nuts/washers | 2 | Monitor Neck internal steel tie-rods (bottom M6 nuts flush inside 6.5 mm pockets) |
-| M10 × 70 mm hex bolts (DIN 933) + M10 nuts | 2 | Desk C-Clamp tightening screws (bolt heads press into Thumb Knobs; nuts in jaws) |
+| M6 × 255 mm threaded rods + 4× M6 nuts/washers | 2 | Monitor Neck internal steel tie-rods (cut from 300 mm rods; bottom M6 nuts flush inside 6.5 mm pockets) |
+| M10 × 70 mm hex bolts (DIN 933) + M10 nuts | 2 | Desk C-Clamp tightening screws (17 mm AF hex heads press into Thumb Knobs; nuts in jaws) |
 | Ø8 mm hardened steel rods (cut lengths) | 16 | 2× 155 mm (base rails), 2× 157 mm (top rails), 4× 166 mm (cross-shafts), 8× 57 mm (pins) + 16× 8 mm E-clips |
-| T8×2 leadscrew (166 mm) + flanged brass nut | 1 | Must be single-start T8×2 (2 mm lead, self-locking) + 2× M8 locking shaft collars + Ø19×25 coupler (6.35→8 mm) |
-| Bearings & Steppers | — | 1× NEMA 23 (56 mm), 1× NEMA 17 (34 mm), 4× LM8LUU, 1× F8-16M, 1× 608-2RS, 2× 6810-2RS |
+| T8×2 leadscrew (166 mm) + flanged brass nut | 1 | Must be single-start Tr8×2 (2 mm lead, self-locking) + Ø14×7 mm M8 locking shaft collars + Ø20×25 coupler (6.35→8 mm) |
+| Bearings & Steppers | — | 1× NEMA 23 (56 mm, 1.24 N·m), 1× NEMA 17 (39 mm, 0.45 N·m), 4× LM8LUU, 1× F8-16M, 1× 608-2RS, 2× 6810-2RS |
 
 ### 11.2 All 25 Pre-Oriented Print-Ready STEP Parts (Bambu Lab A1)
 
@@ -618,7 +626,7 @@ Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotate
 | 15_LS_Geared_Rotor_55T | 1× | 113.7 × 113.7 × 29.9 | Upside Down Disc On Bed | None |
 | 16_LS_Axial_Keeper_Plate | 1× | 56.5 × 56.5 × 4.0 | Flat Ring | None |
 | 17_Pan_Pinion_15T | 1× | 33.5 × 33.7 × 16.0 | Upside Down Gear On Bed | None |
-| 18_Monitor_Neck_Column | 1× | 235.5 × 102.0 × 102.0 | On Side | Tree Supports (buildplate) |
+| 18_Monitor_Neck_Column | 1× | 244.0 × 102.0 × 102.0 | On Side | Tree Supports (buildplate) |
 | 19_VESA_75_100_Plate | 1× | 130.0 × 130.0 × 10.0 | Flat Counterbores Up | None |
 | 20_Desk_C_Clamp_Bracket | 2× | 96.0 × 56.0 × 34.0 | Flat On Side | None |
 | 21_Clamp_Thumb_Knob_M10 | 2× | 44.4 × 46.0 × 15.0 | Upside Down Hex Socket Up | None |
