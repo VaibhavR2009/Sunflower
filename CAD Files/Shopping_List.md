@@ -21,7 +21,7 @@
 
 ---
 
-## 2. Pre-Cut Hardened Linear Shafts — MISUMI USA ($24.76 Subtotal — ZERO CUTTING!)
+## 2. Pre-Cut Hardened Linear Shafts — MISUMI USA ($24.76 Subtotal)
 
 | # | Item & Exact Verified Dimensions | Part # | Qty | Unit Price | Line Total | Verified Link |
 | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -34,7 +34,7 @@
 | # | Item & Exact Verified Specs | SKU | Qty | Unit Price | Line Total | Verified Link |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | 9 | **Toshiba TB6600 Stepper Motor Drivers** (genuine `TB6600HG`, `24 V` DC, `5 V` Arduino STEP/DIR) | `CMP-CP-Tosh-Driver` | 2 | $14.50 | $29.00 | [ZYLtech TB6600](https://www.zyltech.com/zyltech-stepper-driver-powered-by-toshiba-tb6600/) |
-| 10 | **Pre-Cut `200 mm` `Tr8×2` Single-Start Leadscrew + Flanged Brass Nut** *(2 mm pitch, **2 mm lead**, self-locking — NO CUT, passes cleanly out end-cap hole!)* | `HW-SC-T8x2-200` | 1 | $5.45 | $5.45 | [ZYLtech Tr8×2 200mm](https://www.zyltech.com/8mm-t8x2-trapezoidal-acme-lead-screw-w-brass-nut-pre-cut-lengths-150mm-2000mm/) |
+| 10 | **Pre-Cut `200 mm` `Tr8×2` Single-Start Leadscrew + Flanged Brass Nut** *(2 mm pitch, **2 mm lead**, self-locking) | `HW-SC-T8x2-200` | 1 | $5.45 | $5.45 | [ZYLtech Tr8×2 200mm](https://www.zyltech.com/8mm-t8x2-trapezoidal-acme-lead-screw-w-brass-nut-pre-cut-lengths-150mm-2000mm/) |
 | 11 | **Flexible Plum Jaw Shaft Coupler (`6.35 mm → 8 mm`)** | `HW-CP-PUM-6x8` | 1 | $3.95 | $3.95 | [ZYLtech Plum 6.35→8](https://www.zyltech.com/flexible-plum-coupler-shaft-various-combinations-from-5mm-to-12-7mm/) |
 | 12 | **`608` Radial Ball Bearing** (`8×22×7 mm`) | `HW-BR-608` | 1 | $1.45 | $1.45 | [ZYLtech 608](https://www.zyltech.com/608-bearing/) |
 | | **ZYLtech Subtotal** | | | | **$39.85** | |
@@ -54,7 +54,7 @@
 
 ---
 
-## 5. Exact-Count DIN Metric Fasteners & Pre-Cut Pivot/Tie-Rod Bolts — BelMetric ($58.91 — FREE US SHIPPING!)
+## 5. Exact-Count DIN Metric Fasteners & Pre-Cut Pivot/Tie-Rod Bolts — BelMetric ($58.91 Free US Shipping)
 
 Every single scissor pivot shaft, stub pin, neck tie-bolt, and structural bolt comes pre-cut from one order (qualifies for BelMetric's **$50+ free domestic shipping**):
 
