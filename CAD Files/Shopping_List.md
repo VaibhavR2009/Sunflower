@@ -4,7 +4,7 @@
 
 | Build Configuration | Parts Total (Pre-Shipping/Tax) | Budget Fit ($200–$250) |
 | --- | ---: | --- |
-| **Recommended — Mean Well LRS-100-24 (24 V 4.5 A, UL62368-1) + Pushbuttons** *(supply spare 3-prong AC cord)* | **$244.93** | **Fits ($5.07 under $250)** |
+| **Mean Well LRS-100-24 (24 V 4.5 A, UL62368-1) + Pushbuttons** *(supply spare 3-prong AC cord)* | **$244.93** | **Fits ($5.07 under $250)** |
 
 ## 1. Motors, Bearings, Collars & Dry Lube — Amazon ($88.73 Subtotal)
 
@@ -85,4 +85,4 @@ Every single scissor pivot shaft, stub pin, neck tie-bolt, and structural bolt c
 | DIN 125A Washer | `M5` Flat Washer Zinc (NEMA 23) | `WF5CLZ` | 4 | $0.06 | $0.24 | [WF5CLZ](https://belmetric.com/flat-washer-din-125a-hv-140-steel/?sku=WF5CLZ) |
 | DIN 125A Washer | `M6` Flat Washer Zinc (under `M6×200` SHCS heads) | `WF6CLZ` | 2 | $0.06 | $0.12 | [WF6CLZ](https://belmetric.com/flat-washer-din-125a-hv-140-steel/?sku=WF6CLZ) |
 | **DIN 125A Washer** | **`M8` Flat Washer Zinc (`1.6 mm` — 8× stub pins + 8× cross-shafts)** | **`WF8CLZ`** | **16** | **$0.08** | **$1.28** | [WF8CLZ](https://belmetric.com/flat-washer-din-125a-hv-140-steel/?sku=WF8CLZ) |
-| | **BelMetric Total (Qualifies for FREE US Shipping!)** | | | | **$58.91** | |
+| | **BelMetric Total** | | | | **$58.91** | |
