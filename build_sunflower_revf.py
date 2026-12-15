@@ -1,40 +1,42 @@
 """
-Sunflower RevF v4 — Parametric CAD Generator (School-Lab / 0.6 mm PETG-CF Edition)
-==================================================================================
+Sunflower RevF v5 — Parametric CAD Generator (100% Zero-Dremel / Zero-Cut / School-Lab Edition)
+===============================================================================================
 3D-Printable Motorized 2-Stage Coupled Scissor Lift + Motorized Lazy Susan Monitor Arm.
 
 Engineered specifically for:
   - Bambu Lab A1 (256 x 256 x 256 mm) with 0.6 mm hardened steel nozzle & PETG-CF filament
-    (all parts <= 246 x 238 mm for safe prime-line clearance; 0.6 mm PETG-CF bore/gear tolerances).
-  - 100% HEAT-FREE ASSEMBLY — ZERO heat-set inserts & ZERO tapping required!
-    Every single joint uses standard drop-in captive metric hex nuts (M3/M4/M5/M6/M10) or through-bolts.
+    (all parts <= 246 x 242 mm for safe prime-line clearance; 0.6 mm PETG-CF bore/gear tolerances).
+  - 100% HEAT-FREE, 100% ZERO-DREMEL, 100% ZERO-CUTTING ASSEMBLY!
+    ZERO heat-set inserts, ZERO tapping, ZERO E-clip grooves, and ZERO cutting of hardened rods,
+    leadscrews, or tie-rods — every single steel rod, bolt, and leadscrew drops in pre-cut off the shelf!
   - 5-Position Adjustable-Height VESA 75/100 Mount: 7 pairs of side-entry captive M5 nut slots along a
     narrow 60 mm neck spine allow mounting the VESA plate at -60, -40, -20, 0 (default), or +20 mm
     in 20 mm steps — fitting low-VESA, standard 27", and tall 32" monitors with full VESA 75/100 access!
-  - Complete Desk C-Clamp hardware: includes both C-Clamp Brackets (w/ captive M10 nut pocket),
-    ergonomic 6-lobe Hand Thumb Knobs (press-fit over M10 hex bolt head), and non-marring Swivel Pressure Pads!
+  - Complete Desk C-Clamp hardware: C-Clamp Brackets (captive M10 nut pocket), ergonomic 6-lobe
+    Hand Thumb Knobs (press-fit over M10x70 hex bolt head), and non-marring Swivel Pressure Pads!
 
-Hardware (Aligned 1:1 with Verified Purchased Parts):
+Hardware (Aligned 1:1 with Verified Pre-Cut Purchased Parts — ZERO Cutting Required!):
   - Lift Drive : STEPPERONLINE 23HS22-2804S NEMA 23 (57x57x56 mm, 1.24 N*m, Ø6.35x21 mm shaft),
-                 Ø20x25 mm flexible jaw coupler (6.35->8 mm),
-                 ReliaBot Tr8x2 single-start leadscrew (L=166 mm, 2 mm lead) + Ø22 flanged brass nut,
-                 F8-16M axial thrust bearing + 608-2RS radial bearing + Ø14x7 mm M8 locking shaft collar,
-                 4x Ø8 mm hardened linear rods + 4x LM8LUU (45 mm) linear bearings.
+                 ZYLtech Ø20x25 mm plum jaw coupler (6.35->8 mm),
+                 ZYLtech 200 mm Tr8x2 single-start leadscrew (2 mm lead, NO CUT — exits end-cap hole!) + Ø22 brass nut,
+                 F8-16M thrust bearing + 608 radial bearing + Ø14x7 mm M8 locking shaft collar,
+                 4x pre-cut MISUMI SFJ8-150 (Ø8x150 mm, HRC 58+ 52100 bearing steel) + 4x LM8LUU (45 mm) bearings.
   - Scissor    : True 2-stage coupled pantograph (L=180 mm, 12x30 mm arms),
-                 4x Ø8x166 mm full-width steel cross-shafts + 8x Ø8x57 mm double-shear stub pins.
+                 4x DIN 931 M8x200 mm partial-thread hex bolts (172 mm smooth Ø8 shank!) + M8 Nyloc nuts,
+                 8x DIN 931 M8x80 mm partial-thread hex bolts (58 mm smooth Ø8 shank!) + captive M8 Nyloc nuts.
   - Lazy Susan : Dual 6810-2RS thin-section bearings (50x65x7 mm) with positive spacer shoulders,
                  4x M4x35 full-length through-bolts prestressing the PETG-CF rotor shaft in compression,
                  1.0 mm non-rubbing air gap, inverted STEPPERONLINE 17HS15-1504S-X1 NEMA 17 (39 mm, 0.45 N*m,
                  Ø5x24 mm D-shaft) + m=2.0 involute spur gears (15T:55T, CD=70 mm).
+  - Neck       : 2x pre-cut DIN 912 M6x200 mm Class 12.9 SHCS tie-bolts (recessed top bore -> flush bottom M6 nuts).
   - Ergonomics : Default VESA 75/100 center height (Pos 4) = 388.1 mm (LOW) to 572.9 mm (HIGH) -> 184.8 mm travel.
                  Adjustable VESA range across 5 positions: LOW 328.1..408.1 mm, HIGH 512.9..592.9 mm.
-                 27" monitor (610x360x22 mm) clears Lazy Susan & neck flange across pan range.
 
 Outputs:
   - Sunflower_RevF_Assembly_LOW_HIGH.step  (Both LOW and HIGH assemblies side-by-side)
   - Sunflower_RevF_LOW.step                (Single LOW assembly centered at origin)
   - Sunflower_RevF_HIGH.step               (Single HIGH assembly centered at origin)
-  - Sunflower_RevF_Print_Parts/*.step      (25 unique print-ready STEP parts pre-oriented for Bambu Lab A1)
+  - Sunflower_RevF_Print_Parts/*.step      (27 unique print-ready STEP parts pre-oriented for Bambu Lab A1)
 """
 
 import os
@@ -45,7 +47,7 @@ import cadquery as cq
 # 1. MASTER ENGINEERING PARAMETERS (0.6 mm Hardened Nozzle + PETG-CF Tuned)
 # =============================================================================
 BASE_XMIN, BASE_XMAX = -123.0, 123.0   # 246.0 mm (10 mm inside 256 mm A1 bed!)
-BASE_YMIN, BASE_YMAX = -110.0, 128.0   # 238.0 mm (18 mm inside 256 mm A1 bed — clear of prime line!)
+BASE_YMIN, BASE_YMAX = -114.0, 128.0   # 242.0 mm (14 mm inside 256 mm A1 bed — clear of prime line!)
 BASE_T = 10.0                          # 10 mm plate (6 mm solid floor under recessed NEMA 23)
 
 Z_BOT_PIVOT = 35.0                     # Co-planar drive axis: NEMA23 = T8 = rods = bot scissor pins
@@ -75,25 +77,29 @@ M3_CLR, M3_AF, M3_H = 3.50,  5.95, 2.90
 M4_CLR, M4_AF, M4_H = 4.50,  7.45, 3.70
 M5_CLR, M5_AF, M5_H = 5.50,  8.45, 4.60
 M6_CLR, M6_AF, M6_H = 6.60, 10.50, 5.60
+M8_AF, M8_NYLOC_H   = 13.50, 8.40      # DIN 985 M8 Nyloc nut (13.0 AF x 7.8 H) w/ 0.6 mm PETG-CF clearance!
 M10_CLR, M10_AF, M10_H = 10.60, 17.50, 8.60
 
 THETA_LOW_DEG = 17.8                   # LOW angle -> VESA center = 388.05 mm
 THETA_HIGH_DEG = 55.0                  # HIGH angle -> VESA center = 572.89 mm (184.84 mm travel)
 
-# Y-plane symmetry layout
-Y_ROD = 27.0                           # 8 mm linear guide rods at Y = +/- 27.0 mm
-Y_CARRIAGE_OUT = 52.0                  # Carriage inner clevis outer face (Y in [38, 52])
-Y_ARM_IN_MIN, Y_ARM_IN_MAX = 54.0, 66.0    # Inner scissor arm (12 mm)
-Y_WASH_MIN, Y_WASH_MAX = 66.0, 67.5        # 1.5 mm spacer washer (use nylon/plain PETG!)
-Y_ARM_OUT_MIN, Y_ARM_OUT_MAX = 67.5, 79.5  # Outer scissor arm (12 mm)
-Y_RAIL_IN, Y_RAIL_OUT = 81.5, 95.5         # Outer guide rail wall (14 mm thick)
-Y_FLANGE_OUT = 109.0                       # Rail base mounting lug outer Y
+# Y-plane symmetry layout (tuned for ZERO-CUTTING DIN 931 M8x80 & M8x200 smooth-shank bolt pivots!)
+Y_ROD = 24.0                           # Pre-cut Ø8x150 mm hardened linear rods at Y = +/- 24.0 mm
+Y_SLEEVE_OUT = 35.0                    # LM8LUU carriage sleeve outer face (3.35 mm wall around Ø15.30 bore)
+Y_INNER_IN, Y_INNER_OUT = 39.0, 55.0   # Inner clevis ear / fixed block (16 mm thick -> houses captive M8 Nyloc!)
+Y_CARRIAGE_OUT = Y_INNER_OUT           # 55.0 mm
+Y_ARM_IN_MIN, Y_ARM_IN_MAX = 58.0, 70.0    # Inner scissor arm (12 mm; 100% on smooth Ø8 bolt shank!)
+Y_WASH_MIN, Y_WASH_MAX = 70.0, 71.5        # 1.5 mm spacer washer (plain PETG/nylon!)
+Y_ARM_OUT_MIN, Y_ARM_OUT_MAX = 71.5, 83.5  # Outer scissor arm (12 mm; 100% on smooth Ø8 bolt shank!)
+Y_RAIL_IN, Y_RAIL_OUT = 85.5, 99.5         # Outer guide rail wall (14 mm thick)
+Y_FLANGE_OUT = 113.0                       # Rail base mounting lug outer Y (M5 holes at Y = +/- 106.0)
+BASE_RAIL_ZTOP = 51.5                      # 12.3 mm solid wall above slot; clears S1_Ctr M8 bolt head by 3.5 mm!
 
-# Base X layout (fits within [-123, +123])
+# Base X layout (fits within [-123, +123]; sized for pre-cut Ø8x150 mm rods & 200 mm Tr8x2!)
 NEMA23_FACE_X = -67.0                  # Motor front mounting face
 NEMA23_WALL_T = 8.0                    # Faceplate thickness -> X in [-67, -59]
 NEMA23_LEN = 56.0                      # STEPPERONLINE 23HS22-2804S (1.24 N*m, flush inside base; open back fits 76mm!)
-COUPLER_XMIN, COUPLER_XMAX = -56.0, -31.0  # Ø20 x 25 mm aluminum jaw/plum coupler (6.35 -> 8 mm)
+COUPLER_XMIN, COUPLER_XMAX = -56.0, -31.0  # Ø20 x 25 mm ZYLtech plum jaw coupler (6.35 -> 8 mm)
 COUPLER_OD = 20.0
 LEFT_ROD_XMIN, LEFT_ROD_XMAX = -42.0, -30.0
 CARRIAGE_LEN = 46.0                    # Houses 45 mm LM8LUU + recessed Tr8x2 brass nut w/ rear captive M3 nuts
@@ -101,10 +107,12 @@ COLLAR_XMIN, COLLAR_XMAX = 95.0, 102.0 # Standard Ø14 x 7 mm M8 locking thrust 
 COLLAR_OD = 14.0
 RIGHT_BLK_XMIN, RIGHT_BLK_XMAX = 102.0, 119.0
 END_CAP_XMIN, END_CAP_XMAX = 119.0, 123.0
+BASE_ROD_X0, BASE_ROD_X1 = -38.5, 111.5    # Exact 150.0 mm pre-cut MISUMI SFJ8-150 linear rod!
 
 # Top Platform & Lazy Susan Z-offsets relative to Z_TOP_PIVOT
-TOP_LEFT_ROD_X = (-46.0, -37.0)        # Clears NEMA 17 (-48.85) by 2.85 mm & Ø85.5 retainer pocket (r=43.30 > 42.75)!
-TOP_RIGHT_ROD_X = (102.0, 116.0)
+TOP_LEFT_ROD_X = (-47.0, -39.5)        # Clears NEMA 17 (-48.85) by 1.85 mm & Ø85.5 retainer pocket (r=43.20 > 42.75)!
+TOP_RIGHT_ROD_X = (99.0, 111.0)        # Clears Top Carriage LOW (92.38) by 6.62 mm; houses 150.0 mm pre-cut rod!
+TOP_ROD_X0, TOP_ROD_X1 = -45.0, 105.0  # Exact 150.0 mm pre-cut MISUMI SFJ8-150 linear rod!
 DECK_CLEAR = 17.0                      # 2.0 mm clearance above R=15 arm ends
 DECK_T = 10.0                          # Deck Z relative to Z_top: [+17, +27]
 
@@ -243,6 +251,29 @@ def make_side_nut_slot_x(cx, cy, z_bot, af, slot_h, exit_x):
     return hex_part.union(chute)
 
 
+def make_drop_nut_slot_xz(cx, y_max, cz, af, slot_h, exit_z):
+    """
+    Vertical drop-in captive hex nut slot in XZ plane spanning Y in [y_max - slot_h, y_max],
+    opening along +/-Z to `exit_z` (nut flats vertical/parallel to Z, vertices pointing along +/-Z!).
+    """
+    hex_part = (
+        cq.Workplane("XZ", origin=(0, y_max, 0))
+        .center(cx, cz)
+        .polygon(6, hex_cd(af))
+        .extrude(slot_h)
+        .rotate((cx, 0, cz), (cx, 1, cz), 30.0)
+    )
+    z_min = min(cz, exit_z)
+    z_len = abs(exit_z - cz)
+    chute = (
+        cq.Workplane("XZ", origin=(0, y_max, 0))
+        .moveTo(cx - af / 2.0, z_min)
+        .rect(af, z_len, centered=False)
+        .extrude(slot_h)
+    )
+    return hex_part.union(chute)
+
+
 def make_teardrop_bore_yz(x0, length, cy, cz, diam, crown_add=1.0, up_sign=1.0):
     """
     Horizontal circular bore along +X (in YZ plane) with a truncated 45-deg teardrop crown
@@ -324,21 +355,21 @@ def build_base_plate():
         (-112.0, -33.5), (-112.0, 33.5), (-63.0, -33.5), (-63.0, 33.5),
         (-36.0, -37.5), (-36.0, 37.5),
         (110.5, -37.5), (110.5, 37.5),
-        (-110.0, -102.0), (-36.0, -102.0), (36.0, -102.0), (110.0, -102.0),
-        (-110.0,  102.0), (-36.0,  102.0), (36.0,  102.0), (110.0,  102.0),
-        (-111.0, -46.0), (-93.0, -46.0),
-        (-111.0,  46.0), (-93.0,  46.0),
+        (-110.0, -106.0), (-36.0, -106.0), (36.0, -106.0), (110.0, -106.0),
+        (-110.0,  106.0), (-36.0,  106.0), (36.0,  106.0), (110.0,  106.0),
+        (-113.0, -47.0), (-91.0, -47.0),
+        (-113.0,  47.0), (-91.0,  47.0),
     ]
     m5_thru = cq.Workplane("XY", origin=(0, 0, -1.0)).pushPoints(m5_pts).circle(M5_CLR / 2.0).extrude(BASE_T + 2.0)
     m5_cb   = cq.Workplane("XY", origin=(0, 0, -0.5)).pushPoints(m5_pts).circle(10.0 / 2.0).extrude(6.0)
     plate = plate.cut(m5_thru).cut(m5_cb)
 
-    # Rear M6 Desk C-Clamp bolts (+/-82, +/-62 at Y=-102.5) + Front optional anchor bolts (+/-95, Y=+116)
+    # Rear M6 Desk C-Clamp bolts (+/-82, +/-62 at Y=-106.5) + Front optional anchor bolts (+/-95, Y=+118)
     # 6.5 mm deep counterbore (Z=0..6.5, Ø11.6 -> DIN 912 M6 head 6.0 mm sits 0.5 mm recessed above desk!)
     m6_pts = [
-        (-82.0, -102.5), (-62.0, -102.5),
-        ( 62.0, -102.5), ( 82.0, -102.5),
-        (-95.0,  116.0), ( 95.0,  116.0),
+        (-82.0, -106.5), (-62.0, -106.5),
+        ( 62.0, -106.5), ( 82.0, -106.5),
+        (-95.0,  118.0), ( 95.0,  118.0),
     ]
     m6_thru = cq.Workplane("XY", origin=(0, 0, -1.0)).pushPoints(m6_pts).circle(M6_CLR / 2.0).extrude(BASE_T + 2.0)
     m6_cb   = cq.Workplane("XY", origin=(0, 0, -0.5)).pushPoints(m6_pts).circle(11.6 / 2.0).extrude(7.0)
@@ -406,20 +437,28 @@ def build_nema23_mount():
         slot = make_side_nut_slot_y(x, y, 18.0, M5_AF, M5_H, 39.5 if y > 0 else -39.5)
         mount = mount.cut(h).cut(slot)
 
+    # 3.5 mm deep teardrop tip-clearance pockets on outer side walls (Y=+/-34.5..38.5) for BotFix M8x80 bolt tips (Y=+/-36.1)
+    # Motor mount prints UPSIDE DOWN -> teardrop crown points toward -Z (up_sign=-1.0)! Leaves 5.0 mm solid wall to motor!
+    for sy in (-1, 1):
+        y_max_p = 38.5 if sy > 0 else -34.5
+        tip_clr = make_teardrop_bore_xz(y_max_p, 4.0, X_FIXED, Z_BOT_PIVOT, 10.6, crown_add=0.7, up_sign=-1.0)
+        mount = mount.cut(tip_clr)
+
     return mount
 
 
 def build_left_rod_support():
-    """03_Left_Rod_Support: Straddles Ø19 coupler; captive M5 base nut slots + captive M4 rod clamp nut slots."""
+    """03_Left_Rod_Support: Straddles Ø20 plum coupler; houses pre-cut Ø8x150 mm rods at Y=+/-24 mm."""
     dx = LEFT_ROD_XMAX - LEFT_ROD_XMIN
-    blk_l = cq.Workplane("XY", origin=(0, 0, 10.0)).moveTo(LEFT_ROD_XMIN, -43.0).rect(dx, 28.0, centered=False).extrude(39.0)
-    blk_r = cq.Workplane("XY", origin=(0, 0, 10.0)).moveTo(LEFT_ROD_XMIN,  15.0).rect(dx, 28.0, centered=False).extrude(39.0)
-    bridge = cq.Workplane("XY", origin=(0, 0, 10.0)).moveTo(LEFT_ROD_XMIN, -16.0).rect(dx, 32.0, centered=False).extrude(8.0)
+    blk_l = cq.Workplane("XY", origin=(0, 0, 10.0)).moveTo(LEFT_ROD_XMIN, -43.0).rect(dx, 30.0, centered=False).extrude(39.0)
+    blk_r = cq.Workplane("XY", origin=(0, 0, 10.0)).moveTo(LEFT_ROD_XMIN,  13.0).rect(dx, 30.0, centered=False).extrude(39.0)
+    bridge = cq.Workplane("XY", origin=(0, 0, 10.0)).moveTo(LEFT_ROD_XMIN, -14.0).rect(dx, 28.0, centered=False).extrude(8.0)
     part = blk_l.union(blk_r).union(bridge)
 
     xc = 0.5 * (LEFT_ROD_XMIN + LEFT_ROD_XMAX)
     for sy in (-1, 1):
-        rod_h = make_teardrop_bore_yz(LEFT_ROD_XMIN + 2.0, dx, sy * Y_ROD, Z_BOT_PIVOT, BORE_ROD_FIX, crown_add=0.6, up_sign=1.0)
+        # Blind bore from X = -39.0 out through -30.0 (rod seats cleanly at X = -38.5 -> 8.5 mm engagement!)
+        rod_h = make_teardrop_bore_yz(BASE_ROD_X0 - 0.5, LEFT_ROD_XMAX - (BASE_ROD_X0 - 0.5) + 1.0, sy * Y_ROD, Z_BOT_PIVOT, BORE_ROD_FIX, crown_add=0.6, up_sign=1.0)
         # Top M4 clearance hole + side-entry captive M4 hex nut slot (Z=41.5..45.2, open to -X!)
         set_h = cq.Workplane("XY", origin=(xc, sy * Y_ROD, Z_BOT_PIVOT)).circle(M4_CLR / 2.0).extrude(16.0)
         set_slot = make_side_nut_slot_x(xc, sy * Y_ROD, 41.5, M4_AF, M4_H, LEFT_ROD_XMIN - 1.5)
@@ -457,9 +496,9 @@ def build_right_thrust_block():
     p_608 = make_teardrop_bore_yz(112.0, 8.0, 0, Z_BOT_PIVOT, BORE_608, crown_add=1.2, up_sign=1.0)
     part = part.cut(bore_thru).cut(p_thrust).cut(p_608)
 
-    # Dual 8 mm rod bores from -X face (13 mm deep) + top captive M4 clamp nut slots (open to +X at Y=+/-27!)
+    # Dual 8 mm rod bores from -X face (10.0 mm deep -> seats pre-cut 150.0 mm rod at X=+111.5!) + M4 clamp nut slots
     for sy in (-1, 1):
-        rod_h = make_teardrop_bore_yz(RIGHT_BLK_XMIN - 0.5, 13.5, sy * Y_ROD, Z_BOT_PIVOT, BORE_ROD_FIX, crown_add=0.6, up_sign=1.0)
+        rod_h = make_teardrop_bore_yz(RIGHT_BLK_XMIN - 0.5, (BASE_ROD_X1 + 0.5) - (RIGHT_BLK_XMIN - 0.5), sy * Y_ROD, Z_BOT_PIVOT, BORE_ROD_FIX, crown_add=0.6, up_sign=1.0)
         set_h = cq.Workplane("XY", origin=(RIGHT_BLK_XMIN + 6.5, sy * Y_ROD, Z_BOT_PIVOT)).circle(M4_CLR / 2.0).extrude(18.0)
         set_slot = make_side_nut_slot_x(RIGHT_BLK_XMIN + 6.5, sy * Y_ROD, 42.0, M4_AF, M4_H, RIGHT_BLK_XMAX + 1.5)
         part = part.cut(rod_h).cut(set_h).cut(set_slot)
@@ -469,13 +508,13 @@ def build_right_thrust_block():
         for zc in (21.5, 46.5):
             ch = (
                 cq.Workplane("YZ", origin=(RIGHT_BLK_XMIN - 1.0, 0, 0))
-                .center(sy * 15.5, zc)
+                .center(sy * 15.0, zc)
                 .circle(M4_CLR / 2.0)
                 .extrude(dx + 2.0)
             )
             npk = (
                 cq.Workplane("YZ", origin=(RIGHT_BLK_XMIN - 0.5, 0, 0))
-                .center(sy * 15.5, zc)
+                .center(sy * 15.0, zc)
                 .polygon(6, hex_cd(M4_AF))
                 .extrude(M4_H + 0.5)
             )
@@ -510,7 +549,7 @@ def build_right_end_cap():
         for zc in (21.5, 46.5):
             ch = (
                 cq.Workplane("YZ", origin=(END_CAP_XMIN - 1.0, 0, 0))
-                .center(sy * 15.5, zc)
+                .center(sy * 15.0, zc)
                 .circle(M4_CLR / 2.0)
                 .extrude(dx + 2.0)
             )
@@ -525,7 +564,7 @@ def build_base_side_rail(side=1):
         cq.Workplane("XY", origin=(0, 0, 10.0))
         .moveTo(-121.0, y0)
         .rect(242.0, Y_RAIL_OUT - Y_RAIL_IN, centered=False)
-        .extrude(45.0)  # Z in [10, 55] -> 15.8 mm solid top wall!
+        .extrude(BASE_RAIL_ZTOP - 10.0)  # Z in [10, 51.5] -> 12.3 mm top wall; 3.5 mm clear under S1_Ctr M8 bolt head!
     )
 
     lug_y0 = Y_RAIL_OUT if side > 0 else -Y_FLANGE_OUT
@@ -537,10 +576,10 @@ def build_base_side_rail(side=1):
             .extrude(10.0)  # 10 mm thick lug -> 5.4 mm solid floor below M5 hex nut!
         )
         wall = wall.union(lug)
-        mh = cq.Workplane("XY", origin=(lx, side * 102.0, 9.0)).circle(M5_CLR / 2.0).extrude(12.0)
+        mh = cq.Workplane("XY", origin=(lx, side * 106.0, 9.0)).circle(M5_CLR / 2.0).extrude(12.0)
         # Drop-in M5 captive hex nut pocket recessed into TOP of lug (Z=15.4..20.5)
         npk = (
-            cq.Workplane("XY", origin=(lx, side * 102.0, 15.4))
+            cq.Workplane("XY", origin=(lx, side * 106.0, 15.4))
             .polygon(6, hex_cd(M5_AF))
             .extrude(5.5)
         )
@@ -564,72 +603,76 @@ def build_base_side_rail(side=1):
 
 
 def build_fixed_pivot_inner_block(side=1):
-    """06b_Fixed_Pivot_Inner_Block: Double-shear inner clevis w/ side-entry captive M5 base nut slots."""
-    y0 = 40.0 if side > 0 else -52.0
+    """06b_Fixed_Pivot_Inner_Block: Double-shear inner clevis w/ top-drop captive M8 Nyloc slot + side M5 base nut slots."""
+    y0 = Y_INNER_IN if side > 0 else -Y_INNER_OUT
     blk = (
         cq.Workplane("XY", origin=(0, 0, 10.0))
-        .moveTo(-118.0, y0)
-        .rect(32.0, 12.0, centered=False)
-        .extrude(45.0)
+        .moveTo(-120.0, y0)
+        .rect(36.0, Y_INNER_OUT - Y_INNER_IN, centered=False)
+        .extrude(BASE_RAIL_ZTOP - 10.0)  # Z in [10, 51.5]
     )
-    y_cut_max = 53.0 if side > 0 else -39.0
+    y_cut_max = (Y_INNER_OUT + 1.0) if side > 0 else (-Y_INNER_IN + 1.0)
     pin_h = (
         cq.Workplane("XZ", origin=(0, y_cut_max, 0))
         .center(X_FIXED, Z_BOT_PIVOT)
         .circle(BORE_PIVOT / 2.0)
-        .extrude(14.0)
+        .extrude(Y_INNER_OUT - Y_INNER_IN + 2.0)
     )
-    blk = blk.cut(pin_h)
-    for lx in (-111.0, -93.0):
-        mh = cq.Workplane("XY", origin=(lx, side * 46.0, 9.5)).circle(M5_CLR / 2.0).extrude(18.5)
-        # Side-entry M5 captive nut slot opening toward inner face (Y = +/- 39.5)
-        mslot = make_side_nut_slot_y(lx, side * 46.0, 18.0, M5_AF, M5_H, side * 39.0)
+    # Top-drop captive DIN 985 M8 Nyloc nut slot (Y in +/- [39.2, 47.6], opens straight UP!)
+    y_n_max = 47.6 if side > 0 else -39.2
+    m8_slot = make_drop_nut_slot_xz(X_FIXED, y_n_max, Z_BOT_PIVOT, M8_AF, M8_NYLOC_H, BASE_RAIL_ZTOP + 2.0)
+    blk = blk.cut(pin_h).cut(m8_slot)
+    for lx in (-113.0, -91.0):
+        mh = cq.Workplane("XY", origin=(lx, side * 47.0, 9.5)).circle(M5_CLR / 2.0).extrude(18.5)
+        # Side-entry M5 captive nut slot opening toward inner face (Y = +/- 38.0)
+        mslot = make_side_nut_slot_y(lx, side * 47.0, 18.0, M5_AF, M5_H, side * 38.0)
         blk = blk.cut(mh).cut(mslot)
     return blk
 
 
 def build_base_drive_carriage(x_pos):
     """
-    07_Base_Drive_Carriage: 100% CO-PLANAR at Z = 35 mm, 100% HEAT-FREE, TRUE DOUBLE-SHEAR CLEVIS YOKE!
-      - Dual Ø15.30 LM8LUU bores w/ 45-deg teardrop roof relief (zero sag, zero supports!)
-      - Recessed T8x2 flanged brass nut bolted w/ 4x M3x20 through-bolts into captive M3 hex pockets
-      - True double-shear U-clevis yoke straddling Arm_S1_Inner (Y in +/- [54, 66]) on BOTH sides:
-        inner ears Y=+/-[38, 52] + outer ears Y=+/-[68, 79.5] joined by 6.0 mm bottom yoke bridge (Z=12.5..18.5)!
-        Cuts bottom-slider pin bearing stress by ~20x (from ~39-56 MPa cantilever -> 2.35 MPa double-shear!)
-      - Entire bottom sits 100% flush flat at Z = 12.5 mm (2.5 mm above baseplate -> zero-support upright print!).
+    07_Base_Drive_Carriage: 100% CO-PLANAR at Z = 35 mm, ZERO-CUTTING M8x80 BOLT DOUBLE-SHEAR CLEVIS YOKE!
+      - Dual Ø15.30 LM8LUU bores at Y=+/-24 mm w/ 45-deg teardrop roof relief (3.35 mm outer wall, 4.35 mm inner web!)
+      - Recessed Tr8x2 flanged brass nut bolted w/ 4x M3x20 through-bolts into captive M3 hex pockets
+      - True double-shear U-clevis yoke straddling Arm_S1_Inner (Y in +/- [58, 70]) on BOTH sides:
+        inner ears Y=+/-[39, 55] (w/ top-drop captive M8 Nyloc nut slots!) + outer ears Y=+/-[72, 83.5]
+        joined by 6.0 mm bottom yoke bridge (Z=12.5..18.5) -> zero-support upright print!
     """
     x0 = x_pos - CARRIAGE_LEN / 2.0
     center_blk = (
         cq.Workplane("XY", origin=(0, 0, 12.5))
-        .moveTo(x0, -38.0)
-        .rect(CARRIAGE_LEN, 76.0, centered=False)
-        .extrude(39.5)  # Z in [12.5, 52.0]
+        .moveTo(x0, -Y_SLEEVE_OUT)
+        .rect(CARRIAGE_LEN, 2.0 * Y_SLEEVE_OUT, centered=False)
+        .extrude(39.5)  # Z in [12.5, 52.0], Y in [-35, +35]
     )
-    inner_ears = (
-        cq.Workplane("XY", origin=(0, 0, 12.5))
-        .moveTo(x_pos - 14.0, -Y_CARRIAGE_OUT)
-        .rect(28.0, 2.0 * Y_CARRIAGE_OUT, centered=False)
-        .extrude(39.5)  # Z in [12.5, 52.0], Y in [-52, +52]
-    )
-    # 6.0 mm solid bottom yoke bridge under Arm_S1_Inner (arm bottom R=15 at Z=20.0 -> 1.5 mm air gap!)
+    # 6.0 mm solid bottom yoke bridge under Arm_S1_Inner & M8 bolt tip (arm bottom R=15 at Z=20.0 -> 1.5 mm air gap!)
     yoke_bridge = (
         cq.Workplane("XY", origin=(0, 0, 12.5))
-        .moveTo(x_pos - 14.0, -79.5)
-        .rect(28.0, 159.0, centered=False)
-        .extrude(6.0)  # Z in [12.5, 18.5]
+        .moveTo(x_pos - 14.0, -Y_ARM_OUT_MAX)
+        .rect(28.0, 2.0 * Y_ARM_OUT_MAX, centered=False)
+        .extrude(6.0)  # Z in [12.5, 18.5], Y in [-83.5, +83.5]
     )
-    car = center_blk.union(inner_ears).union(yoke_bridge)
+    car = center_blk.union(yoke_bridge)
 
-    # Outer double-shear clevis ears at Y = +/- [68.0, 79.5] (2.0 mm clear of Arm_S1_Inner & Side Rail!)
+    # Inner double-shear clevis ears at Y = +/- [39.0, 55.0] (4.0 mm gap to LM8LUU sleeve -> clears M8x80 bolt tip!)
+    # Outer double-shear clevis ears at Y = +/- [72.0, 83.5] (2.0 mm clear of Arm_S1_Inner & Side Rail!)
     for sy in (-1, 1):
-        oy0 = 68.0 if sy > 0 else -79.5
+        iy0 = Y_INNER_IN if sy > 0 else -Y_INNER_OUT
+        i_ear = (
+            cq.Workplane("XY", origin=(0, 0, 12.5))
+            .moveTo(x_pos - 14.0, iy0)
+            .rect(28.0, Y_INNER_OUT - Y_INNER_IN, centered=False)
+            .extrude(39.5)  # Z in [12.5, 52.0]
+        )
+        oy0 = 72.0 if sy > 0 else -Y_ARM_OUT_MAX
         o_ear = (
             cq.Workplane("XY", origin=(0, 0, 12.5))
             .moveTo(x_pos - 14.0, oy0)
-            .rect(28.0, 11.5, centered=False)
+            .rect(28.0, Y_ARM_OUT_MAX - 72.0, centered=False)
             .extrude(37.5)  # Z in [12.5, 50.0] -> 19.7+ mm clear below Arm_S1_Outer at ALL lift angles!
         )
-        car = car.union(o_ear)
+        car = car.union(i_ear).union(o_ear)
 
     for sy in (-1, 1):
         bh = make_teardrop_bore_yz(x0 - 1.0, CARRIAGE_LEN + 2.0, sy * Y_ROD, Z_BOT_PIVOT, BORE_LM8LUU, crown_add=1.0, up_sign=1.0)
@@ -670,13 +713,13 @@ def build_base_drive_carriage(x_pos):
         )
         car = car.cut(nh).cut(npk)
 
-    # Double-shear Ø8.25 stub pin bores through BOTH inner ear [38..52] & outer ear [68..79.5] + M4 pin clamp!
+    # Double-shear Ø8.25 M8x80 bolt bores through BOTH inner ear [39..55] & outer ear [72..83.5] + top-drop captive M8 Nyloc slots!
     for sy in (-1, 1):
-        y_cut_max = 81.0 if sy > 0 else -38.0
-        ph = make_teardrop_bore_xz(y_cut_max, 43.0, x_pos, Z_BOT_PIVOT, 8.25, crown_add=0.6, up_sign=1.0)
-        sh = cq.Workplane("XY", origin=(x_pos, sy * 45.5, Z_BOT_PIVOT)).circle(M4_CLR / 2.0).extrude(17.0)
-        sslot = make_side_nut_slot_x(x_pos, sy * 45.5, 42.0, M4_AF, M4_H, x_pos + 15.5)
-        car = car.cut(ph).cut(sh).cut(sslot)
+        y_cut_max = (Y_ARM_OUT_MAX + 1.5) if sy > 0 else (-Y_INNER_IN + 1.5)
+        ph = make_teardrop_bore_xz(y_cut_max, Y_ARM_OUT_MAX - Y_INNER_IN + 3.0, x_pos, Z_BOT_PIVOT, 8.25, crown_add=0.6, up_sign=1.0)
+        y_n_max = 47.6 if sy > 0 else -39.2
+        m8_slot = make_drop_nut_slot_xz(x_pos, y_n_max, Z_BOT_PIVOT, M8_AF, M8_NYLOC_H, 54.0)
+        car = car.cut(ph).cut(m8_slot)
 
     return car
 
@@ -722,15 +765,15 @@ def build_washer_or_spacer(x, z, y_min, y_max, od=16.0, id_=8.4):
 
 def build_top_platform_chassis(z_top_pivot):
     """
-    10_Top_Platform_Chassis: 246 x 196 mm (A1 safe!), prints UPSIDE DOWN with ZERO supports!
-    100% HEAT-FREE: through-holes for 6x M4 Lazy Susan stator/retainer bolts & 4x M3 slotted NEMA 17 bolts.
+    10_Top_Platform_Chassis: 246 x 204 mm (A1 safe!), prints UPSIDE DOWN with ZERO supports!
+    100% ZERO-CUTTING: houses pre-cut Ø8x150 mm linear rods + bottom-drop captive M8 Nyloc slots for TopFix bolts!
     """
     z_deck_bot = z_top_pivot + DECK_CLEAR
     z_deck_top = z_deck_bot + DECK_T
 
     deck = (
         cq.Workplane("XY", origin=(0, 0, z_deck_bot))
-        .rect(246.0, 196.0)
+        .rect(246.0, 204.0)
         .extrude(DECK_T)
         .edges("|Z").fillet(8.0)
     )
@@ -745,22 +788,25 @@ def build_top_platform_chassis(z_top_pivot):
             .rect(238.0, Y_RAIL_OUT - Y_RAIL_IN, centered=False)
             .extrude(rail_h + 1.0)
         )
-        y_ear0 = 40.0 if sy > 0 else -52.0
+        y_ear0 = Y_INNER_IN if sy > 0 else -Y_INNER_OUT
         ear = (
             cq.Workplane("XY", origin=(0, 0, rail_z0))
             .moveTo(-118.0, y_ear0)
-            .rect(32.0, 12.0, centered=False)
+            .rect(32.0, Y_INNER_OUT - Y_INNER_IN, centered=False)
             .extrude(rail_h + 1.0)
         )
         deck = deck.union(rail).union(ear)
 
-        y_cut_max = (Y_RAIL_OUT + 1.0) if sy > 0 else -39.0
+        y_cut_max = (Y_RAIL_OUT + 1.0) if sy > 0 else (-Y_INNER_IN + 1.0)
         fh = (
             cq.Workplane("XZ", origin=(0, y_cut_max, 0))
             .center(X_FIXED, z_top_pivot)
             .circle(BORE_PIVOT / 2.0)
-            .extrude(Y_RAIL_OUT - 38.0)
+            .extrude(Y_RAIL_OUT - Y_INNER_IN + 2.0)
         )
+        # Bottom-drop captive M8 Nyloc nut slot (opens toward -Z = UP on bed when printed upside down -> ZERO supports!)
+        y_n_max = 47.6 if sy > 0 else -39.2
+        m8_slot = make_drop_nut_slot_xz(X_FIXED, y_n_max, z_top_pivot, M8_AF, M8_NYLOC_H, rail_z0 - 2.0)
         y_slot_max = (Y_RAIL_OUT + 1.0) if sy > 0 else (-Y_RAIL_IN + 1.0)
         sl = (
             cq.Workplane("XZ", origin=(0, y_slot_max, 0))
@@ -768,12 +814,12 @@ def build_top_platform_chassis(z_top_pivot):
             .slot2D(72.0 + SLOT_W, SLOT_W, 0.0)
             .extrude(Y_RAIL_OUT - Y_RAIL_IN + 2.0)
         )
-        deck = deck.cut(fh).cut(sl)
+        deck = deck.cut(fh).cut(m8_slot).cut(sl)
 
-    # Integrated top linear rod blocks (X[-46,-37] & [102,116], Y in +/- [22.5, 35.5]) -> r=43.30 clears Ø85.5 pocket!
+    # Integrated top linear rod blocks (X[-47,-39.5] & [99,111], Y in +/- [17.5, 30.5]) -> r=43.20 clears Ø85.5 pocket!
     for (rx0, rx1) in (TOP_LEFT_ROD_X, TOP_RIGHT_ROD_X):
         for sy in (-1, 1):
-            ry0 = 22.5 if sy > 0 else -35.5
+            ry0 = 17.5 if sy > 0 else -30.5
             rb = (
                 cq.Workplane("XY", origin=(0, 0, z_top_pivot - 10.0))
                 .moveTo(rx0, ry0)
@@ -782,10 +828,10 @@ def build_top_platform_chassis(z_top_pivot):
             )
             deck = deck.union(rb)
     for sy in (-1, 1):
-        # Top Platform prints UPSIDE DOWN -> teardrop crown points toward -Z (up_sign=-1.0)!
+        # Pre-cut 150.0 mm top rod sits in X[-45.0, +105.0] (151.0 mm bore w/ 0.5 mm clearance each end!)
         rh = make_teardrop_bore_yz(
-            TOP_LEFT_ROD_X[0] + 2.0,
-            (TOP_RIGHT_ROD_X[1] - 2.0) - (TOP_LEFT_ROD_X[0] + 2.0),
+            TOP_ROD_X0 - 0.5,
+            (TOP_ROD_X1 + 0.5) - (TOP_ROD_X0 - 0.5),
             sy * Y_ROD, z_top_pivot, BORE_ROD_FIX, crown_add=0.6, up_sign=-1.0,
         )
         deck = deck.cut(rh)
@@ -821,14 +867,14 @@ def build_top_platform_chassis(z_top_pivot):
 
 def build_top_passive_carriage(x_pos, z_top_pivot):
     """
-    11_Top_Passive_Carriage: Reinforced dual-LM8LUU top scissor slider carriage (0.6 mm PETG-CF bores).
-      - Widened 22.0 x 26.0 mm LM8LUU sleeves (3.35 mm side walls, 5.35 mm top/bot walls — 5+ lines!)
-      - 45-deg teardrop top relief on horizontal LM8LUU & stub-pin bores (zero roof sag!)
+    11_Top_Passive_Carriage: Reinforced dual-LM8LUU top scissor slider carriage (Y_ROD = +/-24 mm).
+      - Widened 22.0 x 26.0 mm LM8LUU sleeves (3.35 mm side walls, 5.35 mm top/bot walls)
+      - Outer pivot bosses Y=+/-[39, 55] w/ top-drop captive M8 Nyloc nut slots (joined via 7 mm lower web -> clears M8 bolt tip!)
     """
     x0 = x_pos - CARRIAGE_LEN / 2.0
     sleeves = None
     for sy in (-1, 1):
-        y0 = 16.0 if sy > 0 else -38.0
+        y0 = 13.0 if sy > 0 else -35.0
         s = (
             cq.Workplane("XY", origin=(0, 0, z_top_pivot - 13.0))
             .moveTo(x0, y0)
@@ -839,28 +885,39 @@ def build_top_passive_carriage(x_pos, z_top_pivot):
 
     bridge = (
         cq.Workplane("XY", origin=(0, 0, z_top_pivot - 6.0))
-        .moveTo(x_pos - 16.0, -17.0)
-        .rect(32.0, 34.0, centered=False)
+        .moveTo(x_pos - 16.0, -14.0)
+        .rect(32.0, 28.0, centered=False)
         .extrude(12.0)
     )
     bosses = None
     for sy in (-1, 1):
-        y0 = 37.0 if sy > 0 else -52.0
+        y0 = Y_INNER_IN if sy > 0 else -Y_INNER_OUT
         b = (
             cq.Workplane("XY", origin=(0, 0, z_top_pivot - 13.0))
-            .moveTo(x_pos - 13.0, y0)
-            .rect(26.0, 15.0, centered=False)
+            .moveTo(x_pos - 14.0, y0)
+            .rect(28.0, Y_INNER_OUT - Y_INNER_IN, centered=False)
             .extrude(26.0)
         )
-        bosses = b if bosses is None else bosses.union(b)
+        # 7 mm lower connecting web (Z = z_top - 13..-6, Y = +/- [34, 40]) joins sleeve & boss cleanly below M8x80 bolt tip!
+        wy0 = 34.0 if sy > 0 else -40.0
+        web = (
+            cq.Workplane("XY", origin=(0, 0, z_top_pivot - 13.0))
+            .moveTo(x_pos - 14.0, wy0)
+            .rect(28.0, 6.0, centered=False)
+            .extrude(7.0)
+        )
+        part_side = b.union(web)
+        bosses = part_side if bosses is None else bosses.union(part_side)
 
     car = sleeves.union(bridge).union(bosses)
 
     for sy in (-1, 1):
         bh = make_teardrop_bore_yz(x0 - 1.0, CARRIAGE_LEN + 2.0, sy * Y_ROD, z_top_pivot, BORE_LM8LUU, crown_add=1.0, up_sign=1.0)
-        y_cut_max = 53.0 if sy > 0 else -38.0
-        ph = make_teardrop_bore_xz(y_cut_max, 15.0, x_pos, z_top_pivot, 8.25, crown_add=0.6, up_sign=1.0)
-        car = car.cut(bh).cut(ph)
+        y_cut_max = (Y_INNER_OUT + 1.0) if sy > 0 else (-Y_INNER_IN + 1.0)
+        ph = make_teardrop_bore_xz(y_cut_max, Y_INNER_OUT - Y_INNER_IN + 2.0, x_pos, z_top_pivot, 8.25, crown_add=0.6, up_sign=1.0)
+        y_n_max = 47.6 if sy > 0 else -39.2
+        m8_slot = make_drop_nut_slot_xz(x_pos, y_n_max, z_top_pivot, M8_AF, M8_NYLOC_H, z_top_pivot + 15.0)
+        car = car.cut(bh).cut(ph).cut(m8_slot)
 
     return car
 
@@ -1091,8 +1148,8 @@ def build_monitor_neck(z_ls_top, pan_deg=0.0):
 
     hollow = (
         cq.Workplane("XY", origin=(0, 0, z_ls_top - 1.0))
-        .moveTo(-11.0, -9.0)
-        .rect(22.0, 20.0, centered=False)
+        .moveTo(-10.0, -9.0)
+        .rect(20.0, 20.0, centered=False)
         .extrude(NECK_COL_H_TOTAL + 4.0)
     )
     # External rear cable-exit window above gusset (20 mm wide x 32 mm tall) for power/video slack loop
@@ -1118,17 +1175,20 @@ def build_monitor_neck(z_ls_top, pan_deg=0.0):
         rel = cq.Workplane("XY", origin=(17.0 * math.cos(a), 17.0 * math.sin(a), z_ls_top - 0.5)).circle(9.0 / 2.0).extrude(2.5)
         neck = neck.cut(rel)
 
-    # 2x internal M6x255 mm steel tie-rod channels + FLUSH BOTTOM CAPTIVE M6 HEX NUT POCKETS (6.5 mm deep, flats along Y!)
+    # 2x internal PRE-CUT M6x200 mm Class 12.9 SHCS tie-bolts (ZERO CUTTING!)
+    # Recessed Ø10.8 mm top access bore from top (Z_rel=244) down to Z_rel=200.0 (head + 1.6 mm washer seat at 200..207.6)
+    # -> 200 mm shank runs down to Z_rel=+1.6 mm, engaging 100% of flush bottom captive M6 nut (+1.5..+6.5 mm)!
     for sx in (-1, 1):
         tx = sx * 17.5
-        tr = cq.Workplane("XY", origin=(tx, 2.0, z_ls_top - 1.0)).circle(M6_CLR / 2.0).extrude(NECK_COL_H_TOTAL + 4.0)
+        tr = cq.Workplane("XY", origin=(tx, 2.0, z_ls_top - 1.0)).circle(M6_CLR / 2.0).extrude(205.0)
+        top_cb = cq.Workplane("XY", origin=(tx, 2.0, z_ls_top + 200.0)).circle(10.8 / 2.0).extrude(46.0)
         m6_bot_pk = (
             cq.Workplane("XY", origin=(tx, 2.0, z_ls_top - 0.5))
             .polygon(6, hex_cd(M6_AF))
             .extrude(7.0)  # Z = z_ls_top..z_ls_top+6.5 -> M6 nut (5.0 mm) sits 1.5 mm recessed above Rotor!
             .rotate((tx, 2.0, z_ls_top), (tx, 2.0, z_ls_top + 1.0), 30.0)
         )
-        neck = neck.cut(tr).cut(m6_bot_pk)
+        neck = neck.cut(tr).cut(top_cb).cut(m6_bot_pk)
 
     # 7 PAIRS (14 total) of M5x20 blind clearance holes (Y=25.0..8.5 -> 3.2 mm clear of M6 tie-rods!)
     # + side-entry captive M5 hex nut slots at Y=14.0..18.6 (6.4 mm solid front wall, 2.5 mm solid rear lip!)
@@ -1211,9 +1271,9 @@ def build_vesa_plate(z_ls_top, pan_deg=0.0, vesa_h_rel=NECK_TO_VESA_H):
 
 def build_desk_c_clamp(x_center):
     """
-    20_Desk_C_Clamp_Bracket: Heavy-duty bolt-on rear desk C-clamp (fits 10-48 mm desks w/ pad; 55 mm raw jaw!).
-      - Bolts to base rear via 2x M6x25 through-bolts + open top M6 hex nuts (X = x_center +/- 10, Y = -102.5)
-      - R=6.0 mm internal stress-relief fillet at bottom jaw corner (-110.5, -58.0) prevents PETG-CF cracking!
+    20_Desk_C_Clamp_Bracket: Heavy-duty bolt-on rear desk C-clamp (fits 10-48 mm desks w/ pad; 58 mm raw jaw!).
+      - Bolts to base rear via 2x M6x25 through-bolts + open top M6 hex nuts (X = x_center +/- 10, Y = -106.5)
+      - R=6.0 mm internal stress-relief fillet at bottom jaw corner (-114.5, -58.0) prevents PETG-CF cracking!
       - Bottom jaw (Z = -74..-58, 16 mm thick) features a CAPTIVE M10 HEX NUT POCKET recessed 8.6 mm
         into the top face of the jaw (pure compression under clamping load — zero tapping/heat!).
     """
@@ -1223,29 +1283,29 @@ def build_desk_c_clamp(x_center):
     k_arc = 1.0 - math.sqrt(0.5)
     clamp = (
         cq.Workplane("YZ", origin=(x_center - w / 2.0, 0, 0))
-        .moveTo(-95.5, 10.0)
-        .lineTo(-95.5, 22.0)
-        .lineTo(-126.0 + r_out, 22.0)
-        .threePointArc((-126.0 + r_out * k_arc, 22.0 - r_out * k_arc), (-126.0, 22.0 - r_out))
-        .lineTo(-126.0, -74.0 + r_out)
-        .threePointArc((-126.0 + r_out * k_arc, -74.0 + r_out * k_arc), (-126.0 + r_out, -74.0))
-        .lineTo(-70.0, -74.0)
-        .lineTo(-70.0, -58.0)
-        .lineTo(-110.5 + r_in, -58.0)
-        .threePointArc((-110.5 + r_in * k_arc, -58.0 + r_in * k_arc), (-110.5, -58.0 + r_in))
-        .lineTo(-110.5, 10.0)
+        .moveTo(-99.5, 10.0)
+        .lineTo(-99.5, 22.0)
+        .lineTo(-130.0 + r_out, 22.0)
+        .threePointArc((-130.0 + r_out * k_arc, 22.0 - r_out * k_arc), (-130.0, 22.0 - r_out))
+        .lineTo(-130.0, -74.0 + r_out)
+        .threePointArc((-130.0 + r_out * k_arc, -74.0 + r_out * k_arc), (-130.0 + r_out, -74.0))
+        .lineTo(-74.0, -74.0)
+        .lineTo(-74.0, -58.0)
+        .lineTo(-114.5 + r_in, -58.0)
+        .threePointArc((-114.5 + r_in * k_arc, -58.0 + r_in * k_arc), (-114.5, -58.0 + r_in))
+        .lineTo(-114.5, 10.0)
         .close()
         .extrude(w)
     )
     # 2x M6 through-holes in top foot
     for dx in (-10.0, 10.0):
-        bh = cq.Workplane("XY", origin=(x_center + dx, -102.5, 9.0)).circle(M6_CLR / 2.0).extrude(14.0)
+        bh = cq.Workplane("XY", origin=(x_center + dx, -106.5, 9.0)).circle(M6_CLR / 2.0).extrude(14.0)
         clamp = clamp.cut(bh)
 
     # M10 bolt clearance hole + recessed captive M10 hex nut pocket on TOP of bottom jaw (Z = -66.6..-58.0)!
-    bolt_h = cq.Workplane("XY", origin=(x_center, -90.0, -75.0)).circle(M10_CLR / 2.0).extrude(18.0)
+    bolt_h = cq.Workplane("XY", origin=(x_center, -94.0, -75.0)).circle(M10_CLR / 2.0).extrude(18.0)
     nut_pk = (
-        cq.Workplane("XY", origin=(x_center, -90.0, -58.0 - M10_H))
+        cq.Workplane("XY", origin=(x_center, -94.0, -58.0 - M10_H))
         .polygon(6, hex_cd(M10_AF))
         .extrude(M10_H + 1.0)
     )
@@ -1259,24 +1319,24 @@ def build_clamp_thumb_knob(x_center, z_bottom=-105.0):
     Press-fits directly onto a standard hardware-store M10 x 70 mm hex bolt head (17 mm AF)
     so you can tighten and loosen the desk clamp effortlessly by hand without any wrench!
     """
-    knob = cq.Workplane("XY", origin=(x_center, -90.0, z_bottom)).circle(46.0 / 2.0).extrude(15.0)
+    knob = cq.Workplane("XY", origin=(x_center, -94.0, z_bottom)).circle(46.0 / 2.0).extrude(15.0)
     # Cut 6 ergonomic finger scallops around perimeter (Ø14 mm scallops on Ø48 mm circle)
     for k in range(6):
         a = math.radians(k * 60.0)
         sc = (
-            cq.Workplane("XY", origin=(x_center + 24.5 * math.cos(a), -90.0 + 24.5 * math.sin(a), z_bottom - 1.0))
+            cq.Workplane("XY", origin=(x_center + 24.5 * math.cos(a), -94.0 + 24.5 * math.sin(a), z_bottom - 1.0))
             .circle(13.0 / 2.0)
             .extrude(17.0)
         )
         knob = knob.cut(sc)
     # Snug M10 hex bolt-head socket recessed from bottom (7.5 mm deep, AF = 17.4 mm) + Ø10.6 shank bore up through top!
     head_pk = (
-        cq.Workplane("XY", origin=(x_center, -90.0, z_bottom - 0.5))
+        cq.Workplane("XY", origin=(x_center, -94.0, z_bottom - 0.5))
         .polygon(6, hex_cd(17.4))
         .extrude(8.0)
     )
     shank_h = (
-        cq.Workplane("XY", origin=(x_center, -90.0, z_bottom + 7.0))
+        cq.Workplane("XY", origin=(x_center, -94.0, z_bottom + 7.0))
         .circle(M10_CLR / 2.0)
         .extrude(9.0)
     )
@@ -1289,9 +1349,9 @@ def build_clamp_pressure_pad(x_center, z_bot=-32.0):
     22_Clamp_Pressure_Pad: Ø32 x 10 mm swivel desk protector pad!
     Rests loosely on top of the M10 bolt tip so the bolt spins freely inside the pad without scratching the desk!
     """
-    pad = cq.Workplane("XY", origin=(x_center, -90.0, z_bot)).circle(32.0 / 2.0).extrude(10.0)
+    pad = cq.Workplane("XY", origin=(x_center, -94.0, z_bot)).circle(32.0 / 2.0).extrude(10.0)
     # Loose swivel pocket on bottom (Ø11.0 x 5.5 mm deep) so M10 bolt tip turns freely inside it!
-    tip_pk = cq.Workplane("XY", origin=(x_center, -90.0, z_bot - 0.5)).circle(11.0 / 2.0).extrude(6.0)
+    tip_pk = cq.Workplane("XY", origin=(x_center, -94.0, z_bot - 0.5)).circle(11.0 / 2.0).extrude(6.0)
     return pad.cut(tip_pk)
 
 
@@ -1318,8 +1378,8 @@ def build_cots_coupler():
 
 
 def build_cots_leadscrew():
-    # T8x2 leadscrew: X in [-43.0, +122.5] (165.5 mm long)
-    return cq.Workplane("YZ", origin=(-43.0, 0, 0)).center(0, Z_BOT_PIVOT).circle(8.0 / 2.0).extrude(165.5)
+    # Pre-cut 200.0 mm ZYLtech Tr8x2 leadscrew (ZERO CUTTING!): X in [-43.0, +157.0] (passes cleanly out End Cap hole!)
+    return cq.Workplane("YZ", origin=(-43.0, 0, 0)).center(0, Z_BOT_PIVOT).circle(8.0 / 2.0).extrude(200.0)
 
 
 def build_cots_t8_brass_nut(x_pos):
@@ -1359,17 +1419,30 @@ def build_cots_nema17_inverted(z_deck_bot):
     return body.union(boss).union(shaft)
 
 
+def build_cots_m8_bolt_y(x_pos, z_pos, y_head_seat, length, direction=-1):
+    """DIN 931 M8 hex bolt along Y: bearing face at y_head_seat; shank goes along `direction`, 13 mm AF x 5.3 mm head opposite."""
+    cd = 13.0 / math.cos(math.radians(30.0))
+    if direction < 0:
+        # Head at y_head_seat .. y_head_seat + 5.3; shank at y_head_seat - length .. y_head_seat
+        head = cq.Workplane("XZ", origin=(0, y_head_seat + 5.3, 0)).center(x_pos, z_pos).polygon(6, cd).extrude(5.3)
+        shank = cq.Workplane("XZ", origin=(0, y_head_seat, 0)).center(x_pos, z_pos).circle(4.0).extrude(length)
+    else:
+        # Head at y_head_seat - 5.3 .. y_head_seat; shank at y_head_seat .. y_head_seat + length
+        head = cq.Workplane("XZ", origin=(0, y_head_seat, 0)).center(x_pos, z_pos).polygon(6, cd).extrude(5.3)
+        shank = cq.Workplane("XZ", origin=(0, y_head_seat + length, 0)).center(x_pos, z_pos).circle(4.0).extrude(length)
+    return head.union(shank)
+
+
 def build_cots_m10_clamp_bolt_and_nut(x_center):
     """Standard M10 x 70 mm hex bolt + captive M10 hex nut shown in clamping position (for ~25 mm desk!)."""
-    # Bolt head sits inside Thumb Knob (Z = -104.5..-98.0); shank runs up to Z = -28.0 (inside Pressure Pad pocket Z = -32..-26.5!)
-    head = cq.Workplane("XY", origin=(x_center, -90.0, -104.5)).polygon(6, hex_cd(16.9)).extrude(6.4)
-    shank = cq.Workplane("XY", origin=(x_center, -90.0, -98.1)).circle(9.9 / 2.0).extrude(70.0)
+    head = cq.Workplane("XY", origin=(x_center, -94.0, -104.5)).polygon(6, hex_cd(16.9)).extrude(6.4)
+    shank = cq.Workplane("XY", origin=(x_center, -94.0, -98.1)).circle(9.9 / 2.0).extrude(70.0)
     return head.union(shank)
 
 
 def build_cots_m10_nut(x_center):
     return (
-        cq.Workplane("XY", origin=(x_center, -90.0, -58.0 - 8.2))
+        cq.Workplane("XY", origin=(x_center, -94.0, -58.0 - 8.2))
         .polygon(6, hex_cd(16.9))
         .circle(10.1 / 2.0)
         .extrude(8.0)
@@ -1453,10 +1526,10 @@ def build_sunflower_assembly(theta_deg, pan_deg=0.0, include_monitor=True,
     add("COTS_F8_16M_Thrust_Bearing", build_cots_bearing_x(102.0, 5.0, 16.0, 8.05), C_STEEL, False)
     add("COTS_608_2RS_Bearing", build_cots_bearing_x(112.0, 7.0, 22.0, 8.05), C_STEEL, False)
     for tag, sy in (("L", -1), ("R", +1)):
-        add(f"COTS_Base_Linear_Rod_{tag}", build_cots_rod_x(LEFT_ROD_XMIN + 2.5, RIGHT_BLK_XMIN + 13.0, sy * Y_ROD, Z_BOT_PIVOT), C_STEEL, False)
+        add(f"COTS_Base_Linear_Rod_{tag}", build_cots_rod_x(BASE_ROD_X0, BASE_ROD_X1, sy * Y_ROD, Z_BOT_PIVOT), C_STEEL, False)
         add(f"COTS_Base_LM8LUU_{tag}", build_cots_lm8luu(x_slide, sy * Y_ROD, Z_BOT_PIVOT), C_STEEL, False)
 
-    # --- 2-STAGE COUPLED PANTOGRAPH SCISSOR ARMS & SHAFTS ---
+    # --- 2-STAGE COUPLED PANTOGRAPH SCISSOR ARMS & ZERO-CUTTING M8 BOLT SHAFTS ---
     p_bot_fix = (X_FIXED, Z_BOT_PIVOT)
     p_bot_sld = (x_slide, Z_BOT_PIVOT)
     p_mid_fix = (X_FIXED, z_mid)
@@ -1471,7 +1544,7 @@ def build_sunflower_assembly(theta_deg, pan_deg=0.0, include_monitor=True,
         y_out = (Y_ARM_OUT_MIN, Y_ARM_OUT_MAX) if sy > 0 else (-Y_ARM_OUT_MAX, -Y_ARM_OUT_MIN)
         y_w   = (Y_WASH_MIN, Y_WASH_MAX)       if sy > 0 else (-Y_WASH_MAX, -Y_WASH_MIN)
 
-        # Stage 1 swapped so Bot_Sld arm runs in INNER plane [54..66] straddled by Base Carriage double-shear yoke!
+        # Stage 1 swapped so Bot_Sld arm runs in INNER plane [58..70] straddled by Base Carriage double-shear yoke!
         add(f"08_Arm_S1_Inner_{tag}", build_scissor_arm(p_bot_sld, p_mid_fix, *y_in),  C_ARM, True)
         add(f"08_Arm_S1_Outer_{tag}", build_scissor_arm(p_bot_fix, p_mid_sld, *y_out), C_ARM, True)
         add(f"08_Arm_S2_Outer_{tag}", build_scissor_arm(p_mid_fix, p_top_sld, *y_out), C_ARM, True)
@@ -1480,29 +1553,32 @@ def build_sunflower_assembly(theta_deg, pan_deg=0.0, include_monitor=True,
         for wname, (wx, wz) in (("S1_Ctr", p_s1_ctr), ("Mid_Fix", p_mid_fix), ("Mid_Sld", p_mid_sld), ("S2_Ctr", p_s2_ctr)):
             add(f"09_Washer_{wname}_{tag}", build_washer_or_spacer(wx, wz, *y_w, od=16.0, id_=8.4), C_WASH, True)
 
-        sp_out_gap = (66.5, 81.0) if sy > 0 else (-81.0, -66.5)
-        sp_in_gap  = (52.5, 67.0) if sy > 0 else (-67.0, -52.5)
-        # BotSld needs NO spacer bushing because Base Drive Carriage outer clevis ear fills [68.0..79.5]!
+        sp_out_gap = (70.5, 85.0) if sy > 0 else (-85.0, -70.5)
+        sp_in_gap  = (56.0, 70.5) if sy > 0 else (-70.5, -56.0)
+        # BotSld needs NO inner alignment bushing because Base Drive Carriage outer clevis ear fills [72.0..83.5]!
         add(f"09b_Spacer_BotFix_{tag}", build_washer_or_spacer(*p_bot_fix, *sp_in_gap,  od=14.0, id_=8.4), C_WASH, True)
         add(f"09b_Spacer_TopFix_{tag}", build_washer_or_spacer(*p_top_fix, *sp_out_gap, od=14.0, id_=8.4), C_WASH, True)
         add(f"09b_Spacer_TopSld_{tag}", build_washer_or_spacer(*p_top_sld, *sp_in_gap,  od=14.0, id_=8.4), C_WASH, True)
 
-        yp = (40.5, 97.5) if sy > 0 else (-97.5, -40.5)
-        add(f"COTS_Pin_BotFix_{tag}", build_cots_pin_y(*p_bot_fix, *yp), C_STEEL, False)
-        add(f"COTS_Pin_BotSld_{tag}", build_cots_pin_y(*p_bot_sld, *yp), C_STEEL, False)
-        add(f"COTS_Pin_TopFix_{tag}", build_cots_pin_y(*p_top_fix, *yp), C_STEEL, False)
-        add(f"COTS_Pin_TopSld_{tag}", build_cots_pin_y(*p_top_sld, *yp), C_STEEL, False)
+        # 8x Outer 15.0 mm printed spacers under M8x80 stub-pin bolt heads (keeps 100% smooth shank across arms!)
+        sp_stub = (Y_RAIL_OUT, Y_RAIL_OUT + 15.0) if sy > 0 else (-(Y_RAIL_OUT + 15.0), -Y_RAIL_OUT)
+        y_bolt_seat = (Y_RAIL_OUT + 16.6) if sy > 0 else -(Y_RAIL_OUT + 16.6)  # 15.0 spacer + 1.6 mm M8 washer
+        bdir = -1 if sy > 0 else +1
+        for pname, pt in (("BotFix", p_bot_fix), ("BotSld", p_bot_sld), ("TopFix", p_top_fix), ("TopSld", p_top_sld)):
+            add(f"09c_OuterSpacer_{pname}_{tag}", build_washer_or_spacer(*pt, *sp_stub, od=16.0, id_=8.4), C_WASH, True)
+            add(f"COTS_M8x80_Bolt_{pname}_{tag}", build_cots_m8_bolt_y(*pt, y_bolt_seat, 80.0, direction=bdir), C_STEEL, False)
 
-    add("COTS_CrossShaft_S1_Center", build_cots_pin_y(*p_s1_ctr, -83.0, 83.0), C_STEEL, False)
-    add("COTS_CrossShaft_Mid_Fixed", build_cots_pin_y(*p_mid_fix, -83.0, 83.0), C_STEEL, False)
-    add("COTS_CrossShaft_Mid_Slide", build_cots_pin_y(*p_mid_sld, -83.0, 83.0), C_STEEL, False)
-    add("COTS_CrossShaft_S2_Center", build_cots_pin_y(*p_s2_ctr, -83.0, 83.0), C_STEEL, False)
+    # 4x Full-width DIN 931 M8x200 partial-thread cross-shaft bolts (head at -85.1, smooth shank -85.1..+86.9!)
+    # + 13.0 mm right spacer (Y=+83.5..+96.5) + M8 washer + M8 Nyloc nut -> ZERO cutting, ZERO E-clips!
+    for cname, pt in (("S1_Center", p_s1_ctr), ("Mid_Fixed", p_mid_fix), ("Mid_Slide", p_mid_sld), ("S2_Center", p_s2_ctr)):
+        add(f"09d_CrossSpacer_{cname}", build_washer_or_spacer(*pt, Y_ARM_OUT_MAX, Y_ARM_OUT_MAX + 13.0, od=16.0, id_=8.4), C_WASH, True)
+        add(f"COTS_M8x200_CrossBolt_{cname}", build_cots_m8_bolt_y(*pt, -(Y_ARM_OUT_MAX + 1.6), 200.0, direction=+1), C_STEEL, False)
 
     # --- TOP PLATFORM & PASSIVE LINEAR GUIDE ---
     add("10_Top_Platform_Chassis", build_top_platform_chassis(z_top), C_BASE, True)
     add("11_Top_Passive_Carriage", build_top_passive_carriage(x_slide, z_top), C_CARR, True)
     for tag, sy in (("L", -1), ("R", +1)):
-        add(f"COTS_Top_Linear_Rod_{tag}", build_cots_rod_x(TOP_LEFT_ROD_X[0] + 2.5, TOP_RIGHT_ROD_X[1] - 2.5, sy * Y_ROD, z_top), C_STEEL, False)
+        add(f"COTS_Top_Linear_Rod_{tag}", build_cots_rod_x(TOP_ROD_X0, TOP_ROD_X1, sy * Y_ROD, z_top), C_STEEL, False)
         add(f"COTS_Top_LM8LUU_{tag}", build_cots_lm8luu(x_slide, sy * Y_ROD, z_top), C_STEEL, False)
 
     # --- MOTORIZED LAZY SUSAN ---
@@ -1608,9 +1684,17 @@ def export_print_ready_parts(out_dir):
          "PRINT_UPRIGHT_END_DOWN", "NO_SUPPORTS",
          "Flat Ø14 mm end on bed (14.5 mm tall); bore vertical XY",
          "3 walls, 100% solid (6x needed: BotFix, TopFix, TopSld; BotSld uses carriage yoke!)"),
+        ("09c_StubPin_Outer_Spacer_15.0mm", 8, build_washer_or_spacer(0, 0, 0, 15.0, od=16.0, id_=8.4), ("X", 90),
+         "PRINT_UPRIGHT_END_DOWN", "NO_SUPPORTS",
+         "Flat Ø16 mm end on bed (15.0 mm tall); bore vertical XY",
+         "4 walls, 100% solid (8x needed under M8x80 bolt heads outside rails -> zero cutting!)"),
+        ("09d_CrossShaft_Spacer_13.0mm", 4, build_washer_or_spacer(0, 0, 0, 13.0, od=16.0, id_=8.4), ("X", 90),
+         "PRINT_UPRIGHT_END_DOWN", "NO_SUPPORTS",
+         "Flat Ø16 mm end on bed (13.0 mm tall); bore vertical XY",
+         "4 walls, 100% solid (4x needed on right end of M8x200 cross-shafts before M8 Nyloc nut!)"),
         ("10_Top_Platform_Chassis", 1, build_top_platform_chassis(z_top), ("X", 180),
          "PRINT_UPSIDE_DOWN_DECK_ON_BED", "NO_SUPPORTS",
-         "Flat 246x196 mm top deck on bed; rails, rod bosses & Ø85.5 pocket grow UP (+Z)",
+         "Flat 246x204 mm top deck on bed; rails, rod bosses & Ø85.5 pocket grow UP (+Z)",
          "4 walls, 35% gyroid; zero supports needed when printed upside down!"),
         ("11_Top_Passive_Carriage", 1, build_top_passive_carriage(x_slide, z_top), None,
          "PRINT_UPRIGHT", "TREE_SUPPORT_BRIDGE",
@@ -1643,7 +1727,7 @@ def export_print_ready_parts(out_dir):
         ("18_Monitor_Neck_Column", 1, build_monitor_neck(z_ls_top), ("Y", 90),
          "PRINT_ON_SIDE", "TREE_SUPPORTS",
          "Laid ON ITS SIDE for continuous XY fibers from base flange to 5-height VESA spine!",
-         "4 walls, 40% gyroid; Tree Supports (buildplate only); install 2x M6x255 tie-rods!"),
+         "4 walls, 40% gyroid; Tree Supports (buildplate only); drop in 2x pre-cut M6x200 SHCS!"),
         ("19_VESA_75_100_Plate", 1, build_vesa_plate(z_ls_top), ("X", 90),
          "PRINT_FLAT_CBORES_UP", "NO_SUPPORTS",
          "Flat 130x130 mm back face on bed; 4x M5x20 counterbores face UP (+Z)",
@@ -1665,12 +1749,12 @@ def export_print_ready_parts(out_dir):
     print("\n=== BAMBU LAB A1 PRINT BED CHECK & ORIENTED EXPORT (Z=0 IS BUILD PLATE, +Z IS PRINT UP) ===")
     all_fit = True
     md_lines = [
-        "# Sunflower RevF v4 — 3D Print Orientation Guide (Bambu Lab A1, 0.6 mm PETG-CF)",
+        "# Sunflower RevF v5 — 3D Print Orientation Guide (Bambu Lab A1, 0.6 mm PETG-CF, Zero-Cut Edition)",
         "",
         "**Every `.step` file in this folder is ALREADY physically pre-rotated so that `Z = 0` is the Bambu Lab A1 build plate and `+Z` is the print build direction.**",
         "Just drag and drop each file into Bambu Studio — **do NOT rotate them**!",
         "",
-        "- **23 of 25 parts print with ZERO supports.**",
+        "- **25 of 27 parts print with ZERO supports.**",
         "- Only `11_Top_Passive_Carriage` (6 mm under-bridge) and `18_Monitor_Neck_Column` (flange step, printed on its side for 3× higher bending strength) need buildplate-only Tree Supports.",
         "- Global Bambu Studio settings for `0.6 mm` Hardened Steel Nozzle + PETG-CF: **Arachne wall generator**, `255–265°C` nozzle, `75–80°C` Textured PEI + thin glue stick, `10–30%` cooling (`0%` first 3 layers), external spool holder (no AMS Lite), dry filament (`65°C`, 6–8 hrs).",
         "",
@@ -1711,11 +1795,11 @@ def export_print_ready_parts(out_dir):
 if __name__ == "__main__":
     ws = r"c:\Users\vaibh\OneDrive\Desktop\Sunflower"
 
-    print("Building Sunflower RevF v4 (Heat-Free / 0.6mm PETG-CF / 5-Pos VESA) LOW assembly (VESA Z=388.1 mm default)...")
+    print("Building Sunflower RevF v5 (Zero-Cut / Zero-Dremel / 5-Pos VESA) LOW assembly (VESA Z=388.1 mm default)...")
     parts_low = build_sunflower_assembly(THETA_LOW_DEG, pan_deg=0.0, include_monitor=True, include_clamps=True)
     export_assembly_step(parts_low, os.path.join(ws, "Sunflower_RevF_LOW.step"), "Sunflower_RevF_LOW")
 
-    print("Building Sunflower RevF v4 HIGH assembly (VESA Z=572.9 mm default)...")
+    print("Building Sunflower RevF v5 HIGH assembly (VESA Z=572.9 mm default)...")
     parts_high = build_sunflower_assembly(THETA_HIGH_DEG, pan_deg=0.0, include_monitor=True, include_clamps=True)
     export_assembly_step(parts_high, os.path.join(ws, "Sunflower_RevF_HIGH.step"), "Sunflower_RevF_HIGH")
 
@@ -1724,6 +1808,6 @@ if __name__ == "__main__":
     parts_high_shift = build_sunflower_assembly(THETA_HIGH_DEG, pan_deg=0.0, include_monitor=True, include_clamps=True, x_offset=+360.0, prefix="HIGH_")
     export_assembly_step(parts_low_shift + parts_high_shift, os.path.join(ws, "Sunflower_RevF_Assembly_LOW_HIGH.step"), "Sunflower_RevF_LOW_HIGH")
 
-    print("Exporting all 25 individual print-ready STEP parts...")
+    print("Exporting all 27 individual print-ready STEP parts...")
     export_print_ready_parts(os.path.join(ws, "Sunflower_RevF_Print_Parts"))
-    print("\nDONE! All RevF v4 STEP files generated successfully.")
+    print("\nDONE! All RevF v5 Zero-Cut STEP files generated successfully.")

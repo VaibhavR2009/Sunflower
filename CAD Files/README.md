@@ -1,8 +1,8 @@
-# Sunflower RevF v4 — Engineering Documentation & Complete Dimension Derivations
+# Sunflower RevF v5 — Engineering Documentation & Complete Dimension Derivations
 
-This is a comprehensive breakdown of all the dimensions, geometry, and physics used in Sunflower RevF v4's design. Being based on first principles, it enables those with no previous knowledge of statics, mechanical engineering, or 3D printing to understand the origin of all the data.
+This is a comprehensive breakdown of all the dimensions, geometry, and physics used in Sunflower RevF v5's design. Being based on first principles, it enables those with no previous knowledge of statics, mechanical engineering, or 3D printing to understand the origin of all the data.
 
-Machine: Bambu Lab A1 (256 × 256 × 256 mm), 0.6 mm hardened steel nozzle, Bambu PETG-CF (XY tensile yield strength = 35 MPa), fully heat-free 100% assembly with standard DIN 934 metric hex nuts.
+Machine: Bambu Lab A1 (256 × 256 × 256 mm), 0.6 mm hardened steel nozzle, Bambu PETG-CF (XY tensile yield strength = 35 MPa), 100% heat-free and 100% zero-cutting / zero-Dremel assembly with standard DIN metric hex nuts, Nyloc locknuts, and pre-cut shafts.
 
 ---
 
@@ -34,7 +34,7 @@ Every mechanical design is based upon certain fixed physical requirements. These
 
 | Input / Hardware | Fixed Dimension / Rating | Reason for Design Impact |
 | --- | --- | --- |
-| Bambu Lab A1 Printer Bed | 256 × 256 × 256 mm | Maximum base print area = 246 × 238 mm (at least 10 mm margin + clearance for front prime line). |
+| Bambu Lab A1 Printer Bed | 256 × 256 × 256 mm | Maximum base print area = 246 × 242 mm (at least 10–14 mm margin + clearance for front prime line). |
 | Nozzle and Filament | 0.6 mm hardened steel and Bambu PETG-CF | PETG-CF has a yield strength of 35 MPa (XY). Needs +0.20 to 0.40 mm bore clearances and teardrop roof openings. |
 | School Lab Fasteners | Standard DIN 934 hex nuts (M3–M10) | No heat-set insertion press (255–265°C). Drop-in captive nuts or through-bolts are used at every joint. |
 | Ergonomic VESA Requirement | Minimum 360–400 mm above desk | Places a 27" monitor's center at a good seated viewing height and enables good upward viewing range. |
@@ -46,7 +46,7 @@ Every mechanical design is based upon certain fixed physical requirements. These
 | Leadscrew Support Bearings | F8-16M (8×16×5) and 608-2RS (8×22×7) | F8-16M takes 100% of axial thrust (C0 = 3800 N). 608-2RS ensures radial alignment. |
 | Lazy Susan Bearings (2×) | 6810-2RS (Ø50 mm ID × Ø65 mm OD × 7 mm) | Spaced 13 mm apart to counteract forward monitor tilt. C0 = 6600 N per bearing. |
 | NEMA 17 Pan Motor | 42.3 × 42.3 × 39 mm, shaft Ø5 × 24 mm D-shaft (15 mm flat) | 31.0 mm M3 bolt square, pilot boss Ø22 × 2 mm. STEPPERONLINE 17HS15-1504S-X1: 0.45 N·m holding (~0.35 N·m dynamic). |
-| Hardened Steel Shafts | Ø8.0 mm ground steel rod | Linear rails, 4× full-width cross-shafts (166 mm), and 8× double-shear stub pins (57 mm). |
+| Hardened Steel Shafts & Bolts | Pre-cut Ø8 × 150 mm linear shafts + DIN 931 M8 bolts | 4× pre-cut MISUMI Ø8×150 mm linear rails + 4× M8×200 mm cross-shaft bolts + 8× M8×80 mm stub-pin bolts (zero cutting, zero E-clips!). |
 
 ---
 
@@ -157,7 +157,7 @@ The base plate is 246.0 mm wide along X (`X = -123.0 mm` to `+123.0 mm`) and so 
 | NEMA 23 Motor Body | [-123.0, -67.0] | 56.0 | Starts at left edge X = -123.0. Open rear allows for use of longer 76 mm motors. |
 | NEMA 23 Faceplate | [-67.0, -59.0] | 8.0 | Motor shaft is 21.0 mm long, so 13.0 mm (to X = -46.0) extends beyond the faceplate. |
 | Ø20 Jaw Coupler | [-56.0, -31.0] | 25.0 | 3.0 mm air gap beyond faceplate. Engages with 10 mm of motor shaft and 12 mm of T8. |
-| Left Linear Rod Support | [-42.0, -30.0] | 12.0 | Straddles the coupler using a 30 mm wide middle cutout (providing 5.0 mm clearance on either side for the Ø20 coupler). |
+| Left Linear Rod Support | [-42.0, -30.0] | 12.0 | Straddles the coupler using a 26 mm wide middle cutout (providing 3.0 mm clearance on either side for the Ø20 coupler). |
 | Drive Carriage (HIGH) | [-21.76, 24.24] | 46.0 | Center +1.24 ± 23.0 (to fit 45 mm LM8LUU). 8.24 mm clearance from Left Support. |
 | Drive Carriage (LOW) | [46.38, 92.38] | 46.0 | Center +69.38 ± 23.0. 2.62 mm clearance from M8 thrust collar at +95.0. |
 | M8 Thrust Collar | [+95.0, +102.0] | 7.0 | Standard Ø14 × 7 mm stainless collar on T8 screw; presses directly against F8-16M thrust bearing. |
@@ -169,29 +169,29 @@ The base plate is 246.0 mm wide along X (`X = -123.0 mm` to `+123.0 mm`) and so 
 With the X positions of all support blocks known, slot and steel rod lengths can be simply calculated by subtracting the left X value from the right X value:
 
 - **Guide Rail Slot (Base and Top Rails):** During operation, the center of the sliding pin moves from `X = +1.24 mm` (HIGH) to `X = +69.38 mm` (LOW). We therefore cut a slot for this travel from `X = 0.0 mm` to `X = 72.0 mm` (midpoint `X = 36.0 mm`). There is 1.24 mm left-hand and 2.62 mm right-hand safety clearance. Accounting for the rounded ends of width 8.40 mm, the total slot cut is `72.0 + 8.40 = 80.40 mm`.
-- **T8×2 Leadscrew Cut Length:** Starts 12.0 mm inside the coupler at `X = -43.0 mm` and ends inside the end-cap clearance hole at `X = +122.5 mm`. Cut length = `122.5 - (-43.0) = 165.5 mm` (cut to 166 mm).
-- **Base Ø8 mm Linear Rods (2×):** Positioned 9.5 mm into the Left Rod Support (`X = -39.5 mm`) and 13.0 mm into the Right Thrust Block (`X = +115.0 mm`). Cut length = `115.0 - (-39.5) = 154.5 mm` (cut to 155 mm).
-- **Top Ø8 mm Linear Rods (2×):** The top-left rod block is at `X = [-46.0, -37.0]` and `Y = ±[22.5, 35.5]`. Its inner corner radius `√(37.0² + 22.5²) = 43.30 mm` avoids contact with the Ø85.5 mm Lazy Susan retainer pocket (`R = 42.75 mm`) and remains 2.85 mm clear of the inverted NEMA 17 body (`X_max = -48.85 mm`). The rod extends from `X = -43.5 mm` to `X = +113.5 mm`. Cut length = `113.5 - (-43.5) = 157.0 mm` (cut to 157 mm).
+- **T8×2 Leadscrew (No-Cut 200 mm):** Pre-cut 200.0 mm single-start Tr8×2 leadscrew starts 12.0 mm inside the coupler at `X = -43.0 mm` and exits cleanly through the Ø14.5 mm center hole in the Right Bearing End Cap to `X = +157.0 mm` (no cutting required; slide a spare M8 collar onto the right tip as an end stop).
+- **Base Ø8 mm Linear Rods (2× Pre-Cut 150 mm):** Pre-cut MISUMI `SFJ8-150` rods drop straight in from `X = -38.5 mm` (8.5 mm into Left Rod Support) to `X = +111.5 mm` (9.5 mm into Right Thrust Block) — exact `150.0 mm`, zero cutting.
+- **Top Ø8 mm Linear Rods (2× Pre-Cut 150 mm):** The top-left rod block is at `X = [-47.0, -39.5]` and `Y = ±[17.5, 30.5]`. Its inner corner radius `√(39.5² + 17.5²) = 43.20 mm` avoids contact with the Ø85.5 mm Lazy Susan retainer pocket (`R = 42.75 mm`) and remains 1.85 mm clear of the inverted NEMA 17 body (`X_max = -48.85 mm`). The top-right rod block sits at `X = [99.0, 111.0]` (`6.62 mm` clear of Top Carriage at LOW). Each pre-cut `150.0 mm` rod drops straight in from `X = -45.0 mm` to `X = +105.0 mm`, zero cutting.
 
 ---
 
 ## 5. Y-Axis Stack-Up, Double-Shear Pin Support, and Motion Clearances
 
-The base plate extends from `Y = -110.0 mm` (back) to `Y = +128.0 mm` (front) and is therefore 238.0 mm deep. It remains 18.0 mm inside the 256 mm A1 bed to both clear the front prime line and shift the base forward by +9.0 mm under the monitor for good tipping stability. The scissor mechanism is also symmetrical about `Y = 0`:
+The base plate extends from `Y = -114.0 mm` (back) to `Y = +128.0 mm` (front) and is therefore 242.0 mm deep. It remains 14.0 mm inside the 256 mm A1 bed to both clear the front prime line and shift the base forward under the monitor for good tipping stability. The scissor mechanism is symmetrical about `Y = 0` and tuned so all 12 pivot bolts ride 100% on smooth unthreaded Ø8.0 mm steel shanks:
 
 | Layer From Y = 0 Outward (±Y) | Y Range (mm) | Width (mm) | Why This Width Exists |
 | --- | --- | --- | --- |
 | Leadscrew & Rear Nut Bore | [0.0, 12.0] | Ø24.0 | Enables clearance for Ø22.6 mm brass nut flange and allows access to 4× M3 nuts from the rear. |
-| Carriage Solid Center Web | [12.0, 19.35] | 7.35 | `27.0 - (15.30 / 2) - 12.0 = 7.35 mm` solid plastic wall between screw bore and bearing. |
-| Linear Rod and LM8LUU | Center Y = ±27.0 | Ø15.30 bore | LM8LUU has OD = 15.0 mm. Top carriage sleeves are 22 mm wide (3.35 mm side wall thickness). |
-| Inner Fixed Block / Carriage Inner Ear | [40.0, 52.0] / [38.0, 52.0] | 12.0 / 14.0 | Inner half of double-shear pin support. |
-| Inner Running Air Gap | [52.0, 54.0] | 2.0 | Ensures no contact between scissor arms and carriage / inner block. |
-| Inner Scissor Arm Plane | [54.0, 66.0] | 12.0 | Supports Stage 1 drive arm (BotSld → MidFix) and Stage 2 arm (MidSld → TopFix). |
-| Spacer Washer (Plain PETG/Nylon) | [66.0, 67.5] | 1.5 | Separates the crossed inner and outer arms. Avoids CF-on-CF abrasive contact. |
-| Outer Scissor Arm / Carriage Outer Ear | [67.5, 79.5] / [68.0, 79.5] | 12.0 / 11.5 | Supports Stage 1 fixed arm and Stage 2 slide arm. At BotSld, holds the Carriage Outer Ear. |
-| Outer Running Air Gap | [79.5, 81.5] | 2.0 | Stops outer arm and carriage yoke from contacting the guide rail wall. |
-| Outer Guide Rail Wall | [81.5, 95.5] | 14.0 | Thick side wall. Includes enclosed fixed pivot bore and 8.4 mm guide rail slot. |
-| Base Rail Mounting Lugs | [95.5, 109.0] | 13.5 | 4× M5 bolts per rail, positioned at Y = ±102.0 mm (1.0 mm inward from rear edge at Y = -110). |
+| Carriage Solid Center Web | [12.0, 16.35] | 4.35 | `24.0 - (15.30 / 2) - 12.0 = 4.35 mm` solid plastic wall between screw bore and bearing. |
+| Linear Rod and LM8LUU | Center Y = ±24.0 | Ø15.30 bore | LM8LUU has OD = 15.0 mm. Sleeves end at Y = ±35.0 mm (3.35 mm outer wall). |
+| Inner Fixed Block / Carriage Inner Ear | [39.0, 55.0] | 16.0 | Inner half of double-shear pin support + top/bottom-drop captive DIN 985 M8 Nyloc nut slot (`[39.2, 47.6]`). |
+| Inner Running Air Gap | [55.0, 58.0] | 3.0 | Ensures no contact between scissor arms and inner block/carriage. |
+| Inner Scissor Arm Plane | [58.0, 70.0] | 12.0 | Supports Stage 1 drive arm (BotSld → MidFix) and Stage 2 arm (MidSld → TopFix), 100% on smooth Ø8 bolt shank. |
+| Spacer Washer (Plain PETG/Nylon) | [70.0, 71.5] | 1.5 | Separates the crossed inner and outer arms. Avoids CF-on-CF abrasive contact. |
+| Outer Scissor Arm / Carriage Outer Ear | [71.5, 83.5] / [72.0, 83.5] | 12.0 / 11.5 | Supports Stage 1 fixed arm and Stage 2 slide arm. At BotSld, holds the Carriage Outer Ear. |
+| Outer Running Air Gap | [83.5, 85.5] | 2.0 | Stops outer arm and carriage yoke from contacting the guide rail wall. |
+| Outer Guide Rail Wall | [85.5, 99.5] | 14.0 | Thick side wall (`Z = 10..51.5 mm`). Includes closed pivot bore and 8.4 mm guide rail slot. |
+| Base Rail Mounting Lugs | [99.5, 113.0] | 13.5 | 4× M5 bolts per rail, positioned at Y = ±106.0 mm (1.0 mm inward from rear edge at Y = -114). |
 
 ### 5.1 The Importance of Double Shear (Diving Board & Bridge Metaphor)
 
@@ -211,11 +211,11 @@ Double-shear uniform bearing stress:  p_yoke = F ÷ (d × L_total)
 RevF v3 double-shear yoke:            p_yoke = 480 ÷ (8.0 × 25.5) = 2.35 MPa   (SF = 35.0 ÷ 2.35 = 14.9× PASS!)
 ```
 
-### 5.2 Lengths of Steel Shafts, Stub Pins, and Alignment Bushings
+### 5.2 Zero-Cutting Pivot Bolts, Spacers, and Alignment Bushings (No E-Clips or Dremel)
 
-- **4× Full-Width Cross-Shafts (S1 Center, Mid Fixed, Mid Slide, S2 Center):** Y range = `-83.0..+83.0 mm`. Total length = 166.0 mm. Outer arms end at ±79.5 mm, leaving 3.5 mm on either side for 8 mm E-clips.
-- **8× Double-Shear Stub Pins (Bot/Top Fixed and Sliding, L/R):** Y range = `±40.5..±97.5 mm`. Total length = 57.0 mm (spanning inner block at 40 mm through outer rail at 95.5 mm, with 2.0 mm overhang for E-clips).
-- **6× Alignment Bushings (Part 09b, OD = 14 mm, ID = 8.4 mm, length = 14.5 mm):** Located on BotFix, TopFix, and TopSld (2 each) to fill the unused arm lane. Providing 0.5 mm clearance on each end prevents arm lateral drifting. BotSld does not require alignment bushings because the Base Carriage outer ear fills `[68.0, 79.5]`.
+- **4× Full-Width Cross-Shafts (S1 Center, Mid Fixed, Mid Slide, S2 Center):** Pre-cut **DIN 931 M8 × 200 mm** partial-thread hex bolts (`172 mm` smooth unthreaded Ø8.0 mm shank spans 100% of the `167 mm` outer-arm-to-outer-arm width!). On the right end (`Y = +83.5..+96.5`), add one printed **Part 09d** (`13.0 mm` spacer) + M8 flat washer + DIN 985 M8 Nyloc locknut (snugged with `0.3 mm` free play).
+- **8× Double-Shear Stub Pins (Bot/Top Fixed and Sliding, L/R):** Pre-cut **DIN 931 M8 × 80 mm** partial-thread hex bolts (`58 mm` smooth unthreaded Ø8.0 mm shank) inserted from the outside through one printed **Part 09c** (`15.0 mm` outer spacer) + M8 flat washer so 100% of the outer rail and rotating arms ride on smooth Ø8.0 mm steel. The threaded tip engages a drop-in captive DIN 985 M8 Nyloc locknut inside the inner ear (`Y = ±[39.2, 47.6]`) and stops at `Y = ±36.1 mm` (`1.1 mm` clear of the LM8LUU carriage sleeves; `02_NEMA23_Motor_Mount` includes a `3.5 mm` side clearance pocket for `BotFix`).
+- **6× Alignment Bushings (Part 09b, OD = 14 mm, ID = 8.4 mm, length = 14.5 mm):** Located on `BotFix`, `TopFix`, and `TopSld` (2 each) to fill the unused arm lane and prevent arm lateral drift. `BotSld` does not require alignment bushings because the Base Carriage outer ear fills `[72.0, 83.5]`.
 
 ### 5.3 Continuous 100-Step Range Clearance Validation (17.8° to 55.0°)
 
@@ -226,9 +226,9 @@ All moving shafts, carriages, and motors were swept through 100 intermediate pos
 | Base carriage & left rod support (X) | 8.24 | Pass |
 | Base carriage & jaw coupler (X) | 9.24 | Pass |
 | Base carriage & M8 thrust collar (X) | 2.62 | Pass |
-| Top carriage & top-left rod block (X) | 15.24 | Pass |
-| Top carriage & top-right rod block (X) | 9.62 | Pass |
-| NEMA 17 body & top-left rod block (X) | 2.85 | Pass |
+| Top carriage & top-left rod block (X) | 16.74 | Pass |
+| Top carriage & top-right rod block (X) | 6.62 | Pass |
+| NEMA 17 body & top-left rod block (X) | 1.85 | Pass |
 | NEMA 17 body & fixed pivot shaft (X) | 6.85 | Pass |
 | NEMA 17 bottom (39 mm body) & NEMA 23 top (Z) | 63.45 | Pass |
 | Stage 1 center shaft & base carriage top (Z) | 6.51 | Pass |
@@ -395,7 +395,7 @@ Resultant pin force:             F_pin  = √(373.8² + 30.0²) = 375.0 N
 Arm hole bearing pressure:       p_brg  = 375.0 ÷ (12.0 × 8.0) = 3.91 MPa  (SF = 9.0×)
 Steel pin cross-section area:    A_pin  = π × 8.0² ÷ 4 = 50.27 mm²
 Steel pin shear stress:          τ_1    = 375.0 ÷ 50.27 = 7.5 MPa single / 3.7 MPa double (steel yield 350 MPa → SF > 46×)
-Guide rail solid top wall:       t_wall = 55.0 - (35.0 + 8.40 ÷ 2) = 15.80 mm  (vs 0.80 mm in RevE!)
+Guide rail solid top wall:       t_wall = 51.5 - (35.0 + 8.40 ÷ 2) = 12.30 mm  (vs 0.80 mm in RevE; 4.5 mm clear under S1 M8 bolt!)
 ```
 
 ---
@@ -485,7 +485,7 @@ Section modulus:               S_neck = I_neck ÷ (46 ÷ 2) = 16290 mm³
 Peak bending stress (9.69 N·m): σ_neck = 9686 ÷ 16290 = 0.59 MPa   (printed ON SIDE → SF = 58.9×)
 ```
 
-- **Internal Steel Tie-Rods:** Column height from Lazy Susan top (`z_ls_top`) to column top is 244.0 mm (leaving 12 mm bed margin on the 256 mm Bambu Lab A1 when printed on its side). There are two 6.6 mm diameter channels at `X = ±17.5, Y = +2.0 mm`. These have 6.5 mm deep bottom captive M6 hex pockets (so that the 5.0 mm M6 nut sits 1.5 mm clear of the rotor) and open flat top seating for an M6 washer and nut. Standard 300 mm M6 threaded rods are cut to 255 mm for 100% nut engagement at both ends and to provide impact resistance.
+- **Internal Steel Tie-Bolts (No-Cut Pre-Cut M6×200 mm SHCS):** Column height from Lazy Susan top (`z_ls_top`) to column top is 244.0 mm (leaving 12 mm bed margin on the 256 mm Bambu Lab A1 when printed on its side). Two 6.6 mm diameter channels at `X = ±17.5, Y = +2.0 mm` feature 6.5 mm deep bottom captive M6 hex pockets (so the 5.0 mm M6 nut sits 1.5 mm clear of the rotor) and recessed Ø10.8 mm top access bores stepping down to a flat seat at `Z_rel = 200.0 mm`. Two pre-cut **DIN 912 M6 × 200 mm Class 12.9 SHCS** (+ M6 flat washers) drop straight in from the top and thread 100% into the bottom M6 nuts (`Z_rel = +1.6 mm`, zero cutting required!).
 - **5-Position Adjustable VESA 75 × 75 and 100 × 100 Mount:** Different monitors place their VESA holes closer to the bottom bezel (making the screen sit too high) or higher up on the back (risking contact with the Lazy Susan). To handle both without reprinting parts, the neck front features a 60 mm wide (`X = ±30 mm`) mounting spine with 7 pairs of side-entry captive M5 hex nut slots spaced every 20 mm (`Z_rel = 111.5` to `231.5 mm`). The 130 × 130 × 10 mm VESA plate bolts to any pair of slots spaced 40 mm apart using 4× M5×20 counterbored bolts in a 44 × 40 mm (`±22, ±20`) pattern. Because the 60 mm spine is narrower than VESA 75 (`±37.5 mm`) by 7.5 mm on each side, both VESA 75 and VESA 100 (`±50.0 mm`) M4 screws have completely open rear access at all 5 height settings:
 
 | VESA Height Setting | Neck Slot Pair (Z_rel) | VESA Above Lazy Susan | LOW Desk-to-VESA | HIGH Desk-to-VESA | Best Monitor Type (Max VESA-to-Bottom w/ 3.5 mm Clearance) |
@@ -585,41 +585,44 @@ Each bolt length was 3D-verified as a solid DIN 912 socket head cap screw (or DI
 | M3 × 20 mm SHCS + M3 hex nuts | 4 | T8×2 brass nut to Base Drive Carriage (nuts sit in rear Ø24 access bore) |
 | M3 × 10 mm SHCS | 4 | Inverted NEMA 17 pan stepper to Top Platform Chassis (slotted holes) |
 | M3 × 8 mm SHCS + M3 hex nut | 1 | Locks 15T Pan Pinion onto NEMA 17 D-shaft flat (drop-in hub slot) |
-| M4 × 12 mm SHCS + M4 hex nuts | 6 | Linear rod & stub-pin clamp screws (Left Support, Right Block, Base Carriage) |
+| M4 × 12 mm SHCS + M4 hex nuts | 4 + 4 | 4× Linear rod clamp screws (Left Support, Right Block) + 4× Monitor VESA 75/100 screws |
 | M4 × 20 mm SHCS + M4 hex nuts | 6 | Lazy Susan Retainer Ring → Top Deck → Ø85 Stator (stops 5.0 mm below rotor!) |
 | M4 × 25 mm SHCS + M4 hex nuts | 4 | Right Bearing End Cap → Right Thrust Block (clears carriage & collar) |
 | M4 × 35 mm SHCS + M4 nuts + 1 mm washers | 4 | Lazy Susan Axial Keeper → Rotor shaft (clamps bearings via 0.6 mm draw gap!) |
-| M4 × 12 mm SHCS (or monitor screws) | 4 | Monitor to VESA 75×75 or 100×100 plate (both patterns have open rear access) |
 | M5 × 12 mm SHCS (+ washers) | 4 | NEMA 23 stepper motor to 8 mm Motor Mount faceplate (match motor hole depth) |
 | M5 × 16 mm SHCS + M5 hex nuts | 14 | 8× Base Side Rails to Base Plate + 6× Monitor Neck to Geared Rotor (flush at rotor bottom!) |
 | M5 × 20 mm SHCS + M5 hex nuts | 16 | 4× Motor Mount, 2× Left Rod Support, 2× Right Thrust Block, 4× Inner Pivot Blocks, 4× Adjustable VESA Plate (44 × 40 mm captive slots) |
 | M6 × 25 mm SHCS + M6 hex nuts | 4 | Rear Desk C-Clamp Brackets to Base Plate (heads sit 0.5 mm recessed above desk) |
-| M6 × 255 mm threaded rods + 4× M6 nuts/washers | 2 | Monitor Neck internal steel tie-rods (cut from 300 mm rods; bottom M6 nuts flush inside 6.5 mm pockets) |
+| M6 × 200 mm Class 12.9 SHCS + 2× M6 nuts/washers | 2 | Pre-cut Monitor Neck internal tie-bolts (zero cutting! Recessed top bore → flush bottom M6 nuts) |
+| M8 × 80 mm DIN 931 Partial-Thread Hex Bolts + 8× M8 Nyloc + washers | 8 | Zero-cut double-shear stub pins (`58 mm` smooth Ø8 shank! Outer `09c` spacer → captive M8 Nyloc) |
+| M8 × 200 mm DIN 931 Partial-Thread Hex Bolts + 4× M8 Nyloc + washers | 4 | Zero-cut full-width scissor cross-shafts (`172 mm` smooth Ø8 shank! Right `09d` spacer → M8 Nyloc) |
 | M10 × 70 mm hex bolts (DIN 933) + M10 nuts | 2 | Desk C-Clamp tightening screws (17 mm AF hex heads press into Thumb Knobs; nuts in jaws) |
-| Ø8 mm hardened steel rods (cut lengths) | 16 | 2× 155 mm (base rails), 2× 157 mm (top rails), 4× 166 mm (cross-shafts), 8× 57 mm (pins) + 16× 8 mm E-clips |
-| T8×2 leadscrew (166 mm) + flanged brass nut | 1 | Must be single-start Tr8×2 (2 mm lead, self-locking) + Ø14×7 mm M8 locking shaft collars + Ø20×25 coupler (6.35→8 mm) |
-| Bearings & Steppers | — | 1× NEMA 23 (56 mm, 1.24 N·m), 1× NEMA 17 (39 mm, 0.45 N·m), 4× LM8LUU, 1× F8-16M, 1× 608-2RS, 2× 6810-2RS |
+| Ø8 × 150 mm Pre-Cut Hardened Linear Shafts (MISUMI `SFJ8-150`) | 4 | 2× Base linear rails + 2× Top linear rails — exact 150.0 mm pre-cut, zero cutting! |
+| Tr8×2 Leadscrew (200 mm no-cut) + flanged brass nut | 1 | Must be single-start Tr8×2 (2 mm lead, self-locking) + Ø14×7 mm M8 shaft collars + Ø20×25 plum coupler (6.35→8 mm) |
+| Bearings & Steppers | — | 1× NEMA 23 (56 mm, 1.24 N·m), 1× NEMA 17 (39 mm, 0.45 N·m), 4× LM8LUU, 1× F8-16M, 1× 608, 2× 6810-2RS |
 
-### 11.2 All 25 Pre-Oriented Print-Ready STEP Parts (Bambu Lab A1)
+### 11.2 All 27 Pre-Oriented Print-Ready STEP Parts (Bambu Lab A1)
 
-Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotated onto its optimal build-plate face (`Z = 0` is the bed, `+Z` is print UP) — drag and drop straight into Bambu Studio with NO manual rotation. 23 of 25 parts print with ZERO supports. Slicer baseline for 0.6 mm hardened nozzle + PETG-CF: Arachne wall generator (required for gears), 255–265°C nozzle, 75–80°C Textured PEI + thin glue stick, 10–30% cooling (0% first 3 layers), 4 walls, 35–45% gyroid infill, external spool holder (not AMS Lite), filament dried at 65°C for 6–8 hours.
+Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotated onto its optimal build-plate face (`Z = 0` is the bed, `+Z` is print UP) — drag and drop straight into Bambu Studio with NO manual rotation. 25 of 27 parts print with ZERO supports. Slicer baseline for 0.6 mm hardened nozzle + PETG-CF: Arachne wall generator (required for gears), 255–265°C nozzle, 75–80°C Textured PEI + thin glue stick, 10–30% cooling (0% first 3 layers), 4 walls, 35–45% gyroid infill, external spool holder (not AMS Lite), filament dried at 65°C for 6–8 hours.
 
 | Part Name | Qty | Oriented Size X × Y × Z (mm) | Print Orientation | Supports |
 | --- | --- | --- | --- | --- |
-| 01_Base_Plate | 1× | 246.0 × 238.0 × 10.0 | Flat Cradle Up | None |
+| 01_Base_Plate | 1× | 246.0 × 242.0 × 10.0 | Flat Cradle Up | None |
 | 02_NEMA23_Motor_Mount | 1× | 62.0 × 76.0 × 58.0 | Upside Down Bridge On Bed | None |
 | 03_Left_Rod_Support | 1× | 12.0 × 86.0 × 39.0 | Flat Upright | None |
 | 04_Right_Thrust_Bearing_Block | 1× | 17.0 × 86.0 × 42.0 | Flat Upright | None |
 | 05_Right_Bearing_End_Cap | 1× | 37.0 × 42.0 × 4.0 | Flat Face Down | None |
-| 06_Base_Side_Rail_L | 1× | 242.0 × 45.0 × 27.5 | Flat Inner Wall Down | None |
-| 06_Base_Side_Rail_R | 1× | 242.0 × 45.0 × 27.5 | Flat Inner Wall Down | None |
-| 06b_Fixed_Pivot_Inner_Block | 2× | 32.0 × 45.0 × 12.0 | Flat Outer Wall Down | None |
-| 07_Base_Drive_Carriage | 1× | 46.0 × 159.0 × 39.5 | Flat Upright | None |
+| 06_Base_Side_Rail_L | 1× | 242.0 × 41.5 × 27.5 | Flat Inner Wall Down | None |
+| 06_Base_Side_Rail_R | 1× | 242.0 × 41.5 × 27.5 | Flat Inner Wall Down | None |
+| 06b_Fixed_Pivot_Inner_Block | 2× | 36.0 × 41.5 × 16.0 | Flat Outer Wall Down | None |
+| 07_Base_Drive_Carriage | 1× | 46.0 × 167.0 × 39.5 | Flat Upright | None |
 | 08_Scissor_Arm_180mm | 8× | 210.0 × 30.0 × 12.0 | Flat On Side | None |
 | 09_Spacer_Washer_1.5mm | 8× | 16.0 × 16.0 × 1.5 | Flat Ring Plain PETG Or Nylon | None |
 | 09b_Alignment_Bushing_14.5mm | 6× | 14.0 × 14.0 × 14.5 | Upright End Down | None |
-| 10_Top_Platform_Chassis | 1× | 246.0 × 196.0 × 40.0 | Upside Down Deck On Bed | None |
-| 11_Top_Passive_Carriage | 1× | 46.0 × 104.0 × 26.0 | Upright | Tree Supports (buildplate) |
+| 09c_StubPin_Outer_Spacer_15.0mm | 8× | 16.0 × 16.0 × 15.0 | Upright End Down | None |
+| 09d_CrossShaft_Spacer_13.0mm | 4× | 16.0 × 16.0 × 13.0 | Upright End Down | None |
+| 10_Top_Platform_Chassis | 1× | 246.0 × 204.0 × 40.0 | Upside Down Deck On Bed | None |
+| 11_Top_Passive_Carriage | 1× | 46.0 × 110.0 × 26.0 | Upright | Tree Supports (buildplate) |
 | 12_LS_Bottom_Retainer_Ring | 1× | 85.0 × 85.0 × 4.0 | Flat Ring | None |
 | 13_LS_Stator_Housing | 1× | 85.0 × 85.0 × 14.0 | Flat Nut Pockets Up | None |
 | 14_LS_Inner_Spacer_Sleeve | 1× | 55.5 × 55.5 × 6.0 | Flat Ring | None |
@@ -636,8 +639,8 @@ Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotate
 
 | File / Folder | Description |
 | --- | --- |
-| `Sunflower_RevF_LOW.step` | Complete 83-solid assembly at LOW pose (17.8°, VESA center = 388.1 mm) |
-| `Sunflower_RevF_HIGH.step` | Complete 83-solid assembly at HIGH pose (55.0°, VESA center = 572.9 mm) |
-| `Sunflower_RevF_Assembly_LOW_HIGH.step` | Side-by-side LOW + HIGH comparison assembly (166 solids) |
-| `Sunflower_RevF_Print_Parts/` | 25 individual pre-oriented `.step` parts + `PRINT_ORIENTATION_GUIDE.md` + `PRINT_ORIENTATIONS_VISUAL_SHEET.png` |
+| `Sunflower_RevF_LOW.step` | Complete 95-solid assembly at LOW pose (17.8°, VESA center = 388.1 mm) |
+| `Sunflower_RevF_HIGH.step` | Complete 95-solid assembly at HIGH pose (55.0°, VESA center = 572.9 mm) |
+| `Sunflower_RevF_Assembly_LOW_HIGH.step` | Side-by-side LOW + HIGH comparison assembly (190 solids) |
+| `Sunflower_RevF_Print_Parts/` | 27 individual pre-oriented `.step` parts + `PRINT_ORIENTATION_GUIDE.md` + `PRINT_ORIENTATIONS_VISUAL_SHEET.png` |
 | `README.md` | Markdown of the complete engineering documentation & dimension derivations |
