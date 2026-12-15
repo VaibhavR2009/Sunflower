@@ -70,8 +70,8 @@ Every single scissor pivot shaft, stub pin, neck tie-bolt, and structural bolt c
 | DIN 912 SHCS | `M5 × 20` 12.9 Steel (12× base + 4× VESA) | `BSH5X20` | 16 | $0.18 | $2.88 | [BSH5X20](https://belmetric.com/m5x0-8-socket-head-cap-screw-din-912-class-12-9/?sku=BSH5X20) |
 | DIN 912 SHCS | `M6 × 25` 8.8 Zinc (Desk C-Clamps) | `BSH6X25CLZ` | 4 | $0.26 | $1.04 | [BSH6X25CLZ](https://belmetric.com/m6x1-0-class-8-8-din-912-zinc-allen-socket-head-cap-screw/?sku=BSH6X25CLZ) |
 | **DIN 912 SHCS** | **`M6 × 200` Class 12.9 (NO-CUT Neck Tie-Bolts!)** | **`BSH6X200`** | **2** | **$5.78** | **$11.56** | [BSH6X200](https://belmetric.com/m6x1-0-socket-head-cap-screw-din-912-class-12-9/?sku=BSH6X200) |
-| **DIN 931 Hex** | **`M8 × 80` 8.8 Partial-Thread (`58 mm` smooth Ø8 shank — NO-CUT Stub Pins!)** | **`BR8X80PYLW`** | **8** | **$1.08** | **$8.64** | [BR8X80PYLW](https://belmetric.com/m8x1-25-hex-bolt-steel-8-8-din-931-933/?sku=BR8X80PYLW) |
-| **DIN 931 Hex** | **`M8 × 200` 8.8 Partial-Thread (`172 mm` smooth Ø8 shank — NO-CUT Cross-Shafts!)** | **`BR8X200CLZ`** | **4** | **$3.98** | **$15.92** | [BR8X200CLZ](https://belmetric.com/m8x1-25-hex-bolt-steel-8-8-din-931-933/?sku=BR8X200CLZ) |
+| **DIN 931 Hex** | **`M8 × 80` 8.8 Partial-Thread (`58 mm` smooth Ø8 shank)** | **`BR8X80PYLW`** | **8** | **$1.08** | **$8.64** | [BR8X80PYLW](https://belmetric.com/m8x1-25-hex-bolt-steel-8-8-din-931-933/?sku=BR8X80PYLW) |
+| **DIN 931 Hex** | **`M8 × 200` 8.8 Partial-Thread (`172 mm` smooth Ø8 shank)** | **`BR8X200CLZ`** | **4** | **$3.98** | **$15.92** | [BR8X200CLZ](https://belmetric.com/m8x1-25-hex-bolt-steel-8-8-din-931-933/?sku=BR8X200CLZ) |
 | DIN 933 Hex | `M10 × 70` Full-Thread 8.8 (`17 mm` AF — C-Clamp Knobs) | `BR10X70FCLZ` | 2 | $1.49 | $2.98 | [BR10X70FCLZ](https://belmetric.com/m10x1-5-hex-bolt-steel-8-8-din-931-933/?sku=BR10X70FCLZ) |
 | DIN 934 Nut | `M3` Zinc Steel (`5.5 mm` AF) | `NR3CLZ` | 5 | $0.06 | $0.30 | [NR3CLZ](https://belmetric.com/hex-nut-class-8-steel-din-934/?sku=NR3CLZ) |
 | DIN 934 Nut | `M4` Zinc Steel (`7.0 mm` AF) | `NR4CLZ` | 18 | $0.06 | $1.08 | [NR4CLZ](https://belmetric.com/hex-nut-class-8-steel-din-934/?sku=NR4CLZ) |
