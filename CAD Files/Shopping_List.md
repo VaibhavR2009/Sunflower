@@ -4,7 +4,7 @@
 
 | Build Configuration | Parts Total (Pre-Shipping/Tax) | Budget Fit ($200–$250) |
 | --- | ---: | --- |
-| **Mean Well LRS-100-24 (24 V 4.5 A, UL62368-1) + Pushbuttons** *(supply spare 3-prong AC cord)* | **$244.93** | **Fits ($5.07 under $250)** |
+| **Mean Well LRS-100-24 (24 V 4.5 A, UL62368-1) + Pushbuttons** | **$244.93** |* |
 
 ## 1. Motors, Bearings, Collars & Dry Lube — Amazon ($88.73 Subtotal)
 
