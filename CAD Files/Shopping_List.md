@@ -2,9 +2,7 @@
 
 ## Grand Total Summary
 
-| Build Configuration | Parts Total (Pre-Shipping/Tax) |
-| --- | ---: | --- |
-| **Mean Well LRS-100-24 (24 V 4.5 A, UL62368-1) + Pushbuttons** | **$244.93** |
+Build Cost: **$244.93**
 
 ## 1. Motors, Bearings, Collars & Dry Lube — Amazon ($88.73 Subtotal)
 
