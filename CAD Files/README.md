@@ -1,8 +1,8 @@
-# Sunflower RevF v5 — Engineering Documentation & Complete Dimension Derivations
+# Sunflower RevF v6 — Engineering Documentation & Complete Dimension Derivations
 
-This is a comprehensive breakdown of all the dimensions, geometry, and physics used in Sunflower RevF v5's design. Being based on first principles, it enables those with no previous knowledge of statics, mechanical engineering, or 3D printing to understand the origin of all the data.
+This is a comprehensive breakdown of all the dimensions, geometry, and physics used in Sunflower RevF v6's design (Uniform 4-Screw / 100% Amazon Under-$200 / Zero-Cut Edition — 100% compatible with already-printed RevF v5 `15_LS_Geared_Rotor_55T`). Being based on first principles, it enables those with no previous knowledge of statics, mechanical engineering, or 3D printing to understand the origin of all the data.
 
-Machine: Bambu Lab A1 (256 × 256 × 256 mm), 0.6 mm hardened steel nozzle, Bambu PETG-CF (XY tensile yield strength = 35 MPa), 100% heat-free and 100% zero-cutting / zero-Dremel assembly with standard DIN metric hex nuts, Nyloc locknuts, and pre-cut shafts.
+Machine: Bambu Lab A1 (256 × 256 × 256 mm), 0.6 mm hardened steel nozzle, Bambu PETG-CF (XY tensile yield strength = 35 MPa), 100% heat-free and 100% zero-cutting / zero-Dremel assembly using ONLY 4 uniform metric screw sizes (`M3×12`, `M4×20`, `M4×35`, `M5×16`) and pre-cut Amazon shafts & dowel pins.
 
 ---
 
@@ -574,36 +574,28 @@ Horizontal unsupported circular bores often sag slightly at their 12-o'clock poi
 
 ---
 
-## 11. Full Hardware Bill of Materials, 25 Pre-Oriented Print Parts, and File Map
+## 11. Full Hardware Bill of Materials, 28 Pre-Oriented Print Parts, and File Map (RevF v6 — Uniform 4-Screw / 100% Amazon Edition)
 
-### 11.1 Precisely Verified Off-the-Shelf Hardware Bill of Materials (100% Heat-Free)
+### 11.1 Uniform 4-Screw Off-the-Shelf Hardware Bill of Materials (100% Heat-Free, 100% Amazon, Zero Cutting)
 
-Each bolt length was 3D-verified as a solid DIN 912 socket head cap screw (or DIN 933 hex bolt for M10) with DIN 934 hex nuts to ensure complete bolt thread engagement and confirm that no hardware intrudes into moving parts or the desk:
+RevF v6 reduces the entire build from **15 screw sizes across 6 diameters** down to **ONLY 4 screw sizes across 3 diameters** (`M3×12`, `M4×20`, `M4×35`, `M5×16` — zero M6, zero M8 bolts, zero M10, only 3 hex Allen keys!) while keeping **`15_LS_Geared_Rotor_55T` and its `4× M4×35` & `6× M5×16` fasteners 100% unchanged**. Every bolt, nut, bearing, shaft, and `Tr20×4` printed desk clamp was 3D BRep-verified (`95/95` valid solids, `0` collisions across 7 lift/pan poses). See [`MASTER_SHOPPING_LIST.md`](MASTER_SHOPPING_LIST.md) for all verified Amazon links & live prices (**$198.93** full Amazon Prime cart, or **$179.80** if you already own common lab jumpers/wire/dry lube).
 
-| Fastener / Hardware Item | Qty | Where Used & Verified Fit Check |
+| Fastener / Hardware Item | Qty | Where Used & Verified 3D Fit Check |
 | --- | --- | --- |
-| M3 × 20 mm SHCS + M3 hex nuts | 4 | T8×2 brass nut to Base Drive Carriage (nuts sit in rear Ø24 access bore) |
-| M3 × 10 mm SHCS | 4 | Inverted NEMA 17 pan stepper to Top Platform Chassis (slotted holes) |
-| M3 × 8 mm SHCS + M3 hex nut | 1 | Locks 15T Pan Pinion onto NEMA 17 D-shaft flat (drop-in hub slot) |
-| M4 × 12 mm SHCS + M4 hex nuts | 4 + 4 | 4× Linear rod clamp screws (Left Support, Right Block) + 4× Monitor VESA 75/100 screws |
-| M4 × 20 mm SHCS + M4 hex nuts | 6 | Lazy Susan Retainer Ring → Top Deck → Ø85 Stator (stops 5.0 mm below rotor!) |
-| M4 × 25 mm SHCS + M4 hex nuts | 4 | Right Bearing End Cap → Right Thrust Block (clears carriage & collar) |
-| M4 × 35 mm SHCS + M4 nuts + 1 mm washers | 4 | Lazy Susan Axial Keeper → Rotor shaft (clamps bearings via 0.6 mm draw gap!) |
-| M5 × 12 mm SHCS (+ washers) | 4 | NEMA 23 stepper motor to 8 mm Motor Mount faceplate (match motor hole depth) |
-| M5 × 16 mm SHCS + M5 hex nuts | 14 | 8× Base Side Rails to Base Plate + 6× Monitor Neck to Geared Rotor (flush at rotor bottom!) |
-| M5 × 20 mm SHCS + M5 hex nuts | 16 | 4× Motor Mount, 2× Left Rod Support, 2× Right Thrust Block, 4× Inner Pivot Blocks, 4× Adjustable VESA Plate (44 × 40 mm captive slots) |
-| M6 × 25 mm SHCS + M6 hex nuts | 4 | Rear Desk C-Clamp Brackets to Base Plate (heads sit 0.5 mm recessed above desk) |
-| M6 × 200 mm Class 12.9 SHCS + 2× M6 nuts/washers | 2 | Pre-cut Monitor Neck internal tie-bolts (zero cutting! Recessed top bore → flush bottom M6 nuts) |
-| M8 × 80 mm DIN 931 Partial-Thread Hex Bolts + 8× M8 Nyloc + washers | 8 | Zero-cut double-shear stub pins (`58 mm` smooth Ø8 shank! Outer `09c` spacer → captive M8 Nyloc) |
-| M8 × 200 mm DIN 931 Partial-Thread Hex Bolts + 4× M8 Nyloc + washers | 4 | Zero-cut full-width scissor cross-shafts (`172 mm` smooth Ø8 shank! Right `09d` spacer → M8 Nyloc) |
-| M10 × 70 mm hex bolts (DIN 933) + M10 nuts | 2 | Desk C-Clamp tightening screws (17 mm AF hex heads press into Thumb Knobs; nuts in jaws) |
-| Ø8 × 150 mm Pre-Cut Hardened Linear Shafts (MISUMI `SFJ8-150`) | 4 | 2× Base linear rails + 2× Top linear rails — exact 150.0 mm pre-cut, zero cutting! |
-| Tr8×2 Leadscrew (200 mm no-cut) + flanged brass nut | 1 | Must be single-start Tr8×2 (2 mm lead, self-locking) + Ø14×7 mm M8 shaft collars + Ø20×25 plum coupler (6.35→8 mm) |
-| Bearings & Steppers | — | 1× NEMA 23 (56 mm, 1.24 N·m), 1× NEMA 17 (39 mm, 0.45 N·m), 4× LM8LUU, 1× F8-16M, 1× 608, 2× 6810-2RS |
+| **`M3 × 12 mm` SHCS** (+ 15× M3 hex nuts) | **19** | 4× Flipped `Tr8×2` brass nut to Base Carriage (captive M3 hex pockets), 4× Inverted NEMA 17 (`8 mm` deck web + `4 mm` thread), 1× `17_Pan_Pinion_15T` D-flat lock, 2× Base linear rod anti-spin lock (`03_Left_Rod_Support`), 8× Printed `09c_StubPin_Pinch_Collar` locking the 8× `Ø8×70 mm` stub pins |
+| **`M4 × 20 mm` SHCS** (+ 6× M4 hex nuts) | **10** | 6× Lazy Susan Retainer Ring → Top Deck → Ø85 Stator (unchanged), 4× Monitor VESA 75/100 screws through `12.5 mm` VESA plate (ideal `7.5 mm` VESA FDMI engagement) |
+| **`M4 × 35 mm` SHCS** (+ 4× M4 nuts + 4× M4 washers) | **4** | Lazy Susan Axial Keeper → **Already-Printed `15_LS_Geared_Rotor_55T`** *(100% UNCHANGED!)* |
+| **`M5 × 16 mm` SHCS** (+ 42× M5 hex nuts + 4× M5 washers) | **42** | **ALL structural bolts:** 6× Monitor Neck → **Already-Printed Rotor** *(UNCHANGED!)*, 8× Base Side Rails, 4× NEMA 23 Mount → Base, 4× NEMA 23 Motor → Faceplate (`2.5 mm` counterbores + washers), 2× Left Rod Support → Base, 2× Right Thrust Block → Base, 4× Right Bearing End Cap → Thrust Block, 4× Fixed Pivot Inner Blocks → Base, 4× Adjustable VESA Plate → Neck, 4× Desk C-Clamps → Base |
+| `Ø8 × 150 mm` Pre-Cut Hardened Linear Shafts | **2** | Base linear rails only (top platform rolls on 2× `608-2RS` bearings via `11_Top_Roller_Bridge`!) |
+| `Ø8 × 200 mm` Pre-Cut Hardened Chrome Shafts | **4** | 4× Full-width scissor cross-shafts (`S1_Center`, `Mid_Fixed`, `Mid_Slide`, `S2_Center`), locked by 8× `Ø14×7 mm` steel shaft collars |
+| `Ø8 × 70 mm` Pre-Cut 316 SS Dowel Pins | **8** | 8× Double-shear stub pins (`BotFix`, `BotSld`, `TopFix`, `TopSld` L/R), bottomed in blind inner clevis bores (`Y = ±41 mm`) & locked outside rails by 8× printed `09c_StubPin_Pinch_Collar` (`M3×12`) |
+| `8 mm` Steel Shaft Lock Collars (`8×14×7 mm`) | **10** | 2× on `Tr8×2` leadscrew (thrust against `F8-16M` + right end stop) + 8× on the 4× `Ø8×200` scissor cross-shafts |
+| `Tr8×2` Leadscrew (200 mm no-cut) + flanged brass nut | **1** | Single-start `Tr8×2` (`2 mm` lead, self-locking, mounted barrel-left `-X` for captive M3 nuts) + `Ø19×25 mm` CNC flexible beam coupler (`6.35→8 mm`) |
+| Bearings, Steppers & Electronics | — | 1× NEMA 23 (`56 mm`, `1.24 N·m`), 1× NEMA 17 (`38 mm`, `0.42 N·m`), 2× TB6600 drivers, Mean Well `LRS-75-24` (24 V 3.2 A), 2× `LM8LUU`, 1× `F8-16M`, 3× `608-2RS` (1× leadscrew + 2× top rollers), 2× `6810-2RS`, 2× roller limit switches, Dupont jumpers, 18 AWG wire, dry lube |
 
-### 11.2 All 27 Pre-Oriented Print-Ready STEP Parts (Bambu Lab A1)
+### 11.2 All 28 Pre-Oriented Print-Ready STEP Parts (Bambu Lab A1)
 
-Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotated onto its optimal build-plate face (`Z = 0` is the bed, `+Z` is print UP) — drag and drop straight into Bambu Studio with NO manual rotation. 25 of 27 parts print with ZERO supports. Slicer baseline for 0.6 mm hardened nozzle + PETG-CF: Arachne wall generator (required for gears), 255–265°C nozzle, 75–80°C Textured PEI + thin glue stick, 10–30% cooling (0% first 3 layers), 4 walls, 35–45% gyroid infill, external spool holder (not AMS Lite), filament dried at 65°C for 6–8 hours.
+Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotated onto its optimal build-plate face (`Z = 0` is the bed, `+Z` is print UP) — drag and drop straight into Bambu Studio with NO manual rotation. **27 of 28 parts print with ZERO supports** (only `18_Monitor_Neck_Column`, printed on its side for 60× bending SF, needs buildplate-only Tree Supports). **Skip reprinting `15_LS_Geared_Rotor_55T` if you already printed it from RevF v5 — it is 100.000% identical.**
 
 | Part Name | Qty | Oriented Size X × Y × Z (mm) | Print Orientation | Supports |
 | --- | --- | --- | --- | --- |
@@ -611,36 +603,38 @@ Every `.step` file in `Sunflower_RevF_Print_Parts/` is already physically rotate
 | 02_NEMA23_Motor_Mount | 1× | 62.0 × 76.0 × 58.0 | Upside Down Bridge On Bed | None |
 | 03_Left_Rod_Support | 1× | 12.0 × 86.0 × 39.0 | Flat Upright | None |
 | 04_Right_Thrust_Bearing_Block | 1× | 17.0 × 86.0 × 42.0 | Flat Upright | None |
-| 05_Right_Bearing_End_Cap | 1× | 37.0 × 42.0 × 4.0 | Flat Face Down | None |
+| 05_Right_Bearing_End_Cap | 1× | 39.0 × 45.0 × 4.0 | Flat Face Down | None |
 | 06_Base_Side_Rail_L | 1× | 242.0 × 41.5 × 27.5 | Flat Inner Wall Down | None |
 | 06_Base_Side_Rail_R | 1× | 242.0 × 41.5 × 27.5 | Flat Inner Wall Down | None |
 | 06b_Fixed_Pivot_Inner_Block | 2× | 36.0 × 41.5 × 16.0 | Flat Outer Wall Down | None |
 | 07_Base_Drive_Carriage | 1× | 46.0 × 167.0 × 39.5 | Flat Upright | None |
 | 08_Scissor_Arm_180mm | 8× | 210.0 × 30.0 × 12.0 | Flat On Side | None |
 | 09_Spacer_Washer_1.5mm | 8× | 16.0 × 16.0 × 1.5 | Flat Ring Plain PETG Or Nylon | None |
-| 09b_Alignment_Bushing_14.5mm | 6× | 14.0 × 14.0 × 14.5 | Upright End Down | None |
-| 09c_StubPin_Outer_Spacer_15.0mm | 8× | 16.0 × 16.0 × 15.0 | Upright End Down | None |
-| 09d_CrossShaft_Spacer_13.0mm | 4× | 16.0 × 16.0 × 13.0 | Upright End Down | None |
+| 09b_Alignment_Bushing_14.5mm | 4× | 14.0 × 14.0 × 14.5 | Upright End Down | None |
+| 09c_StubPin_Pinch_Collar_M3x12 | 8× | 16.0 × 23.5 × 9.0 | Flat Side Down | None |
+| 09e_Roller_Inner_Shim_2.0mm | 2× | 12.0 × 12.0 × 1.8 | Flat Ring | None |
 | 10_Top_Platform_Chassis | 1× | 246.0 × 204.0 × 40.0 | Upside Down Deck On Bed | None |
-| 11_Top_Passive_Carriage | 1× | 46.0 × 110.0 × 26.0 | Upright | Tree Supports (buildplate) |
+| 11_Top_Roller_Bridge | 1× | 22.0 × 139.0 × 22.0 | Flat On Side | None |
 | 12_LS_Bottom_Retainer_Ring | 1× | 85.0 × 85.0 × 4.0 | Flat Ring | None |
 | 13_LS_Stator_Housing | 1× | 85.0 × 85.0 × 14.0 | Flat Nut Pockets Up | None |
 | 14_LS_Inner_Spacer_Sleeve | 1× | 55.5 × 55.5 × 6.0 | Flat Ring | None |
-| 15_LS_Geared_Rotor_55T | 1× | 113.7 × 113.7 × 29.9 | Upside Down Disc On Bed | None |
+| 15_LS_Geared_Rotor_55T *(UNCHANGED!)* | 1× | 113.7 × 113.7 × 29.9 | Upside Down Disc On Bed | None |
 | 16_LS_Axial_Keeper_Plate | 1× | 56.5 × 56.5 × 4.0 | Flat Ring | None |
 | 17_Pan_Pinion_15T | 1× | 33.5 × 33.7 × 16.0 | Upside Down Gear On Bed | None |
 | 18_Monitor_Neck_Column | 1× | 244.0 × 102.0 × 102.0 | On Side | Tree Supports (buildplate) |
-| 19_VESA_75_100_Plate | 1× | 130.0 × 130.0 × 10.0 | Flat Counterbores Up | None |
-| 20_Desk_C_Clamp_Bracket | 2× | 96.0 × 56.0 × 34.0 | Flat On Side | None |
-| 21_Clamp_Thumb_Knob_M10 | 2× | 44.4 × 46.0 × 15.0 | Upside Down Hex Socket Up | None |
-| 22_Clamp_Pressure_Pad_M10 | 2× | 32.0 × 32.0 × 10.0 | Upside Down Pocket Up | None |
+| 19_VESA_75_100_Plate | 1× | 130.0 × 130.0 × 12.5 | Flat Counterbores Up | None |
+| 20_Desk_C_Clamp_Bracket | 2× | 98.0 × 56.0 × 36.0 | Flat On Side | None |
+| 20b_Clamp_Printed_Nut_Tr20x4 | 2× | 28.0 × 32.3 × 10.0 | Flat Threads Vertical | None |
+| 21_Clamp_Thumb_Screw_Tr20x4 | 2× | 44.4 × 46.0 × 91.0 | Upright Knob On Bed | None |
+| 22_Clamp_Pressure_Pad | 2× | 34.0 × 34.0 × 10.0 | Upside Down Pocket Up | None |
 
 ### 11.3 Project Files Map
 
 | File / Folder | Description |
 | --- | --- |
-| `Sunflower_RevF_LOW.step` | Complete 95-solid assembly at LOW pose (17.8°, VESA center = 388.1 mm) |
-| `Sunflower_RevF_HIGH.step` | Complete 95-solid assembly at HIGH pose (55.0°, VESA center = 572.9 mm) |
+| `Sunflower_RevF_LOW.step` | Complete 95-solid RevF v6 assembly at LOW pose (17.8°, VESA center = 388.1 mm) |
+| `Sunflower_RevF_HIGH.step` | Complete 95-solid RevF v6 assembly at HIGH pose (55.0°, VESA center = 572.9 mm) |
 | `Sunflower_RevF_Assembly_LOW_HIGH.step` | Side-by-side LOW + HIGH comparison assembly (190 solids) |
-| `Sunflower_RevF_Print_Parts/` | 27 individual pre-oriented `.step` parts + `PRINT_ORIENTATION_GUIDE.md` + `PRINT_ORIENTATIONS_VISUAL_SHEET.png` |
-| `README.md` | Markdown of the complete engineering documentation & dimension derivations |
+| `Sunflower_RevF_Print_Parts/` | 28 individual pre-oriented `.step` parts + `PRINT_ORIENTATION_GUIDE.md` |
+| `MASTER_SHOPPING_LIST.md` | 100% Amazon Prime verified Master Shopping List (<$200) & uniform 4-screw map |
+| `README.md` | Complete engineering documentation & dimension derivations |
